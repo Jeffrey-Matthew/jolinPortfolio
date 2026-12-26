@@ -1,5 +1,7 @@
 # Deploy the portfolio on Vercel
 
+The [public portfolio](https://jolin-portfolio-eosin.vercel.app) runs on the `jolin-portfolio` Vercel project. Push updates to `main` in [jolinPortfolio](https://github.com/Jeffrey-Matthew/jolinPortfolio) to trigger a production build.
+
 ## Connect GitHub to Vercel
 
 1. Push the `main` branch to a GitHub repository you control. A private repository keeps the job-search workspace private while the deployed portfolio is public.
