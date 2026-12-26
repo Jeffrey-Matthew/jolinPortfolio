@@ -9,8 +9,8 @@ Use a Supabase project for this portfolio. The migrations create `categories`, `
 ```sh
 npx supabase login
 npx supabase link --project-ref YOUR_PROJECT_REF
-npx supabase db push --dry-run
-npx supabase db push
+npx supabase db push --remote --dry-run
+npx supabase db push --remote
 ```
 
 To test locally, start Docker and run `npx supabase start`. Configure the client using the local API keys printed by the CLI.
