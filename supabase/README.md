@@ -2,13 +2,15 @@
 
 Run commands from the repository root after `npm install`.
 
+Production uses the [jolin-portfolio Supabase project](https://supabase.com/dashboard/project/jtjczncwppzczlhqckhq).
+
 ## Apply the migrations
 
 Use a Supabase project for this portfolio. The migrations create `categories`, `projects`, and the public `portfolio-images` bucket. They import the bundled projects with their existing URLs.
 
 ```sh
 npx supabase login
-npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase link --project-ref jtjczncwppzczlhqckhq
 npx supabase db push --remote --dry-run
 npx supabase db push --remote
 ```
