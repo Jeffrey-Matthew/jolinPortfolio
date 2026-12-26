@@ -25,9 +25,13 @@ const mockDatabaseChain: any = {
 
 const mockSupabase: any = {
     auth: {
-        getSession: () => Promise.resolve({ data: { session: null } }),
-        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+        onAuthStateChange: (callback: (event: 'INITIAL_SESSION', session: null) => void) => {
+            const timer = setTimeout(() => callback('INITIAL_SESSION', null), 0);
+            return { data: { subscription: { unsubscribe: () => clearTimeout(timer) } } };
+        },
         signInWithOAuth: () => Promise.resolve({ error: new Error('Supabase Auth not configured') }),
+        signInWithPassword: () => Promise.resolve({ error: new Error('Supabase Auth is not configured') }),
+        resetPasswordForEmail: () => Promise.resolve({ error: new Error('Supabase Auth is not configured') }),
         signOut: () => Promise.resolve({}),
     },
     from: () => mockDatabaseChain,
@@ -39,12 +43,15 @@ const mockSupabase: any = {
     }
 };
 
-const isConfigured = supabaseUrl && supabaseAnonKey && supabaseUrl.startsWith('https://');
+export const isSupabaseConfigured = Boolean(supabaseAnonKey && (
+    supabaseUrl?.startsWith('https://') ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(supabaseUrl ?? '')
+));
 
-if (!isConfigured) {
+if (!isSupabaseConfigured) {
     console.warn('Missing or invalid Supabase environment variables. Running in local-only mock mode.');
 }
 
-export const supabase = (isConfigured 
+export const supabase = (isSupabaseConfigured
     ? createClient(supabaseUrl, supabaseAnonKey)
     : mockSupabase) as SupabaseClient;

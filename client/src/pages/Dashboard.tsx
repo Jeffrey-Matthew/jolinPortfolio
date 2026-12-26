@@ -1,190 +1,113 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuthContext } from '../context/AuthContext';
 import { useProjects } from '../hooks/useProjects';
 import { ProjectForm } from '../components/admin/ProjectForm';
 import { CategoryManager } from '../components/admin/CategoryManager';
-import type { Project } from '../types';
+import type { Project, ProjectInput } from '../types';
 import './Dashboard.css';
 
 export const Dashboard = () => {
     const { user, logout } = useAuthContext();
-    const { projects, loading, deleteProject } = useProjects();
-    const [isEditing, setIsEditing] = useState(false);
-    const [editingProject, setEditingProject] = useState<Project | undefined>(undefined);
+    const { projects, loading, error, addProject, updateProject, deleteProject, uploadImage, refresh } = useProjects(false);
+    const [editor, setEditor] = useState<{ project?: Project } | null>(null);
     const [activeTab, setActiveTab] = useState<'projects' | 'categories'>('projects');
+    const [deletingId, setDeletingId] = useState<string>();
+    const [feedback, setFeedback] = useState('');
 
-    const totalProjects = projects.length;
-    const featuredProjects = projects.filter(p => p.featured).length;
-
-    const handleAddNew = () => {
-        setEditingProject(undefined);
-        setIsEditing(true);
+    const saveProject = async (input: ProjectInput) => {
+        if (editor?.project) {
+            await updateProject(editor.project.id, input);
+        } else {
+            await addProject(input);
+        }
+        setEditor(null);
+        setFeedback('Project saved.');
     };
 
-    const handleEdit = (project: Project) => {
-        setEditingProject(project);
-        setIsEditing(true);
-    };
-
-    const handleDelete = async (id: string) => {
-        if (window.confirm('Are you sure you want to delete this project?')) {
-            await deleteProject(id);
+    const removeProject = async (project: Project) => {
+        if (!window.confirm(`Delete “${project.title}” from the public portfolio?`)) return;
+        setDeletingId(project.id);
+        setFeedback('');
+        try {
+            await deleteProject(project.id);
+            setFeedback('Project deleted.');
+        } catch {
+            setFeedback('Could not delete the project. Refresh the list and try again.');
+        } finally {
+            setDeletingId(undefined);
         }
     };
 
-    const handleSave = () => {
-        setIsEditing(false);
-        setEditingProject(undefined);
-    };
-
-    const handleCancel = () => {
-        setIsEditing(false);
-        setEditingProject(undefined);
-    };
-
-    if (isEditing) {
-        return (
-            <main className="dashboard-page">
-                <div className="section-container">
-                    <ProjectForm
-                        initialData={editingProject}
-                        onSave={handleSave}
-                        onCancel={handleCancel}
-                    />
-                </div>
-            </main>
-        );
-    }
-
     return (
-        <main className="dashboard-page">
+        <section className="dashboard-page">
             <div className="section-container">
                 <header className="dashboard-header">
-                    <div className="user-info">
-                        {user?.user_metadata?.avatar_url && (
-                            <img
-                                src={user.user_metadata.avatar_url}
-                                alt="Profile"
-                                className="dashboard-avatar"
-                            />
-                        )}
-                        <div>
-                            <h1>Welcome back!</h1>
-                            <p className="user-email">{user?.email}</p>
-                        </div>
+                    <div>
+                        <h1>Portfolio admin</h1>
+                        <p className="user-email">{user?.email}</p>
                     </div>
-                    <button className="btn btn-secondary" onClick={logout}>
-                        Sign Out
-                    </button>
+                    <button type="button" className="btn btn-secondary" onClick={logout}>Sign out</button>
                 </header>
 
-                {/* Tab Navigation */}
-                <div className="dashboard-tabs" style={{ display: 'flex', gap: '1rem', marginBottom: 'var(--space-6)', borderBottom: '1px solid var(--border-color)' }}>
-                    <button
-                        className={`tab-button ${activeTab === 'projects' ? 'active' : ''}`}
-                        onClick={() => setActiveTab('projects')}
-                        style={{
-                            padding: 'var(--space-3) var(--space-4)',
-                            background: 'none',
-                            border: 'none',
-                            borderBottom: activeTab === 'projects' ? '2px solid var(--primary-color)' : '2px solid transparent',
-                            color: activeTab === 'projects' ? 'var(--primary-color)' : 'var(--text-muted)',
-                            cursor: 'pointer',
-                            fontWeight: 600,
-                            transition: 'all var(--transition-base)'
-                        }}
-                    >
-                        Projects
-                    </button>
-                    <button
-                        className={`tab-button ${activeTab === 'categories' ? 'active' : ''}`}
-                        onClick={() => setActiveTab('categories')}
-                        style={{
-                            padding: 'var(--space-3) var(--space-4)',
-                            background: 'none',
-                            border: 'none',
-                            borderBottom: activeTab === 'categories' ? '2px solid var(--primary-color)' : '2px solid transparent',
-                            color: activeTab === 'categories' ? 'var(--primary-color)' : 'var(--text-muted)',
-                            cursor: 'pointer',
-                            fontWeight: 600,
-                            transition: 'all var(--transition-base)'
-                        }}
-                    >
-                        Categories
-                    </button>
-                </div>
-
-                {activeTab === 'categories' ? (
-                    <CategoryManager />
+                {editor ? (
+                    <ProjectForm initialData={editor.project} onSave={saveProject}
+                        onCancel={() => setEditor(null)} uploadImage={uploadImage} />
                 ) : (
-                    <div className="dashboard-grid">
-                        <div className="dashboard-card">
-                            <h3>📊 Quick Stats</h3>
-                            <div className="stat-row">
-                                <span className="stat-label">Total Projects</span>
-                                <span className="stat-value">{loading ? '...' : totalProjects}</span>
-                            </div>
-                            <div className="stat-row">
-                                <span className="stat-label">Featured</span>
-                                <span className="stat-value">{loading ? '...' : featuredProjects}</span>
-                            </div>
+                    <>
+                        <div className="dashboard-tabs" aria-label="Content sections" role="group">
+                            <button type="button" aria-pressed={activeTab === 'projects'} onClick={() => {
+                                if (activeTab === 'categories') void refresh();
+                                setActiveTab('projects');
+                            }}>Projects</button>
+                            <button type="button" aria-pressed={activeTab === 'categories'} onClick={() => setActiveTab('categories')}>Categories</button>
                         </div>
 
-                        <div className="dashboard-card">
-                            <h3>🚀 Quick Actions</h3>
-                            <button className="btn btn-primary" style={{ width: '100%' }} onClick={handleAddNew}>
-                                + Add New Project
-                            </button>
-                        </div>
-
-                        <div className="dashboard-card full-width">
-                            <h3>📝 Projects</h3>
-                            {loading ? (
-                                <p>Loading projects...</p>
-                            ) : projects.length === 0 ? (
-                                <p className="card-hint">No projects found. Add one to get started!</p>
-                            ) : (
-                                <div className="projects-list" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                    {projects.map(project => (
-                                        <div key={project.id} className="project-item" style={{
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            padding: '1rem',
-                                            background: 'var(--bg-color)',
-                                            borderRadius: '8px',
-                                            border: '1px solid var(--border-color)'
-                                        }}>
-                                            <div>
-                                                <h4 style={{ margin: 0 }}>{project.title}</h4>
-                                                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                                                    {project.category?.name || 'Uncategorized'}
-                                                </span>
-                                            </div>
-                                            <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                                <button
-                                                    className="btn btn-secondary"
-                                                    style={{ fontSize: '0.8rem', padding: '0.25rem 0.5rem' }}
-                                                    onClick={() => handleEdit(project)}
-                                                >
-                                                    Edit
-                                                </button>
-                                                <button
-                                                    className="btn btn-secondary"
-                                                    style={{ fontSize: '0.8rem', padding: '0.25rem 0.5rem', color: 'var(--error-color)', borderColor: 'var(--error-color)' }}
-                                                    onClick={() => handleDelete(project.id)}
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        </div>
-                                    ))}
+                        {activeTab === 'categories' ? <CategoryManager /> : (
+                            <section className="dashboard-card" aria-labelledby="dashboard-projects">
+                                <div className="dashboard-list-header">
+                                    <h2 id="dashboard-projects">Projects</h2>
+                                    {!loading && !error && <span className="user-email">{projects.length} published</span>}
+                                    <button type="button" className="btn btn-primary" disabled={Boolean(error) || loading}
+                                        onClick={() => { setFeedback(''); setEditor({}); }}>Add project</button>
                                 </div>
-                            )}
-                        </div>
-                    </div>
+                                {feedback && <p role="status">{feedback}</p>}
+                                {loading && <p role="status">Loading projects…</p>}
+                                {error && (
+                                    <>
+                                        <p className="dashboard-error" role="alert">{error}</p>
+                                        <button type="button" className="btn btn-secondary" onClick={refresh}>Retry</button>
+                                    </>
+                                )}
+                                {!loading && !error && (
+                                    projects.length === 0 ? <p className="user-email">No projects yet.</p> : (
+                                        <ul className="dashboard-projects">
+                                            {projects.map(project => (
+                                                <li key={project.id} className="dashboard-project">
+                                                    <div>
+                                                        <h3><Link to={`/projects/${project.id}`}>{project.title}</Link></h3>
+                                                        <p className="user-email">{project.category?.name || 'Uncategorized'}{project.featured && ' · Featured'}</p>
+                                                    </div>
+                                                    <div className="dashboard-actions">
+                                                        <button type="button" className="btn btn-secondary"
+                                                            disabled={Boolean(deletingId)} aria-label={`Edit ${project.title}`}
+                                                            onClick={() => { setFeedback(''); setEditor({ project }); }}>Edit</button>
+                                                        <button type="button" className="btn btn-secondary dashboard-danger"
+                                                            disabled={Boolean(deletingId)} aria-label={`Delete ${project.title}`}
+                                                            onClick={() => removeProject(project)}>
+                                                            {deletingId === project.id ? 'Deleting…' : 'Delete'}
+                                                        </button>
+                                                    </div>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )
+                                )}
+                            </section>
+                        )}
+                    </>
                 )}
             </div>
-        </main >
+        </section>
     );
 };

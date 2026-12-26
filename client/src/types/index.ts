@@ -4,9 +4,13 @@ export interface AuthContextType {
     session: Session | null;
     user: User | null;
     loading: boolean;
+    isAdmin: boolean;
     login: () => Promise<void>;
+    loginWithPassword: (email: string, password: string) => Promise<void>;
     logout: () => Promise<void>;
 }
+
+export type ProjectInput = Omit<Project, 'id' | 'created_at' | 'category'>;
 
 export interface Category {
     id: string;

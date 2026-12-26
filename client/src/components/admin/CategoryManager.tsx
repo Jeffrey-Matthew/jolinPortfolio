@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useCategories } from '../../hooks/useCategories';
 import type { Category } from '../../types';
 import './CategoryManager.css';
@@ -8,6 +8,7 @@ export const CategoryManager = () => {
     const [isAdding, setIsAdding] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [formData, setFormData] = useState({ name: '', slug: '', description: '' });
+    const [pending, setPending] = useState(false);
 
     const handleStartAdd = () => {
         setFormData({ name: '', slug: '', description: '' });
@@ -31,32 +32,36 @@ export const CategoryManager = () => {
         setFormData({ name: '', slug: '', description: '' });
     };
 
-    const handleSave = async () => {
+    const handleSave = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        setPending(true);
         try {
-            if (!formData.name.trim() || !formData.slug.trim()) {
-                alert('Name and slug are required');
-                return;
-            }
+            const { name, slug, description } = formData;
+            if (!name.trim()) return;
 
             if (editingId) {
-                await updateCategory(editingId, formData.name, formData.slug, formData.description);
+                await updateCategory(editingId, name.trim(), slug, description.trim());
             } else {
-                await addCategory(formData.name, formData.slug, formData.description);
+                await addCategory(name.trim(), slug, description.trim());
             }
 
             handleCancel();
-        } catch (err) {
-            alert(err instanceof Error ? err.message : 'Failed to save category');
+        } catch {
+            // useCategories exposes the error beside the form.
+        } finally {
+            setPending(false);
         }
     };
 
     const handleDelete = async (id: string, name: string) => {
-        if (window.confirm(`Are you sure you want to delete "${name}"? This will fail if any projects use this category.`)) {
-            try {
-                await deleteCategory(id);
-            } catch (err) {
-                alert(err instanceof Error ? err.message : 'Failed to delete category');
-            }
+        if (!window.confirm(`Delete “${name}” from the portfolio?`)) return;
+        setPending(true);
+        try {
+            await deleteCategory(id);
+        } catch {
+            // useCategories exposes the error beside the list.
+        } finally {
+            setPending(false);
         }
     };
 
@@ -82,32 +87,39 @@ export const CategoryManager = () => {
     return (
         <div className="category-manager">
             <div className="category-header">
-                <h3>📁 Manage Categories</h3>
+                <h3>Categories</h3>
                 {!isAdding && !editingId && (
-                    <button className="btn btn-primary btn-sm" onClick={handleStartAdd}>
-                        + Add Category
+                    <button className="btn btn-primary btn-sm" onClick={handleStartAdd} disabled={pending}>
+                        Add category
                     </button>
                 )}
             </div>
 
-            {error && <div className="error-message">{error}</div>}
+            {error && <div className="error-message" role="alert">{error}</div>}
 
             {(isAdding || editingId) && (
-                <div className="category-form">
+                <form className="category-form" onSubmit={handleSave}>
+                    <fieldset disabled={pending}>
                     <div className="form-row">
                         <div className="form-group">
-                            <label>Name *</label>
+                            <label htmlFor="category-name">Name</label>
                             <input
+                                id="category-name"
                                 type="text"
+                                required
+                                pattern=".*\S.*"
                                 value={formData.name}
                                 onChange={(e) => handleNameChange(e.target.value)}
                                 placeholder="e.g., Business Analysis"
                             />
                         </div>
                         <div className="form-group">
-                            <label>Slug *</label>
+                            <label htmlFor="category-slug">Slug</label>
                             <input
+                                id="category-slug"
                                 type="text"
+                                required
+                                pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                                 value={formData.slug}
                                 onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
                                 placeholder="e.g., business-analysis"
@@ -115,8 +127,9 @@ export const CategoryManager = () => {
                         </div>
                     </div>
                     <div className="form-group">
-                        <label>Description</label>
+                        <label htmlFor="category-description">Description</label>
                         <textarea
+                            id="category-description"
                             value={formData.description}
                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                             placeholder="Optional description of this category"
@@ -124,14 +137,15 @@ export const CategoryManager = () => {
                         />
                     </div>
                     <div className="form-actions">
-                        <button className="btn btn-primary" onClick={handleSave}>
+                        <button className="btn btn-primary">
                             {editingId ? 'Update' : 'Create'}
                         </button>
-                        <button className="btn btn-secondary" onClick={handleCancel}>
+                        <button type="button" className="btn btn-secondary" onClick={handleCancel}>
                             Cancel
                         </button>
                     </div>
-                </div>
+                    </fieldset>
+                </form>
             )}
 
             <div className="categories-list">
@@ -149,14 +163,14 @@ export const CategoryManager = () => {
                                 <button
                                     className="btn btn-secondary btn-sm"
                                     onClick={() => handleStartEdit(category)}
-                                    disabled={editingId !== null || isAdding}
+                                    disabled={pending || editingId !== null || isAdding}
                                 >
                                     Edit
                                 </button>
                                 <button
                                     className="btn btn-secondary btn-sm btn-danger"
                                     onClick={() => handleDelete(category.id, category.name)}
-                                    disabled={editingId !== null || isAdding}
+                                    disabled={pending || editingId !== null || isAdding}
                                 >
                                     Delete
                                 </button>

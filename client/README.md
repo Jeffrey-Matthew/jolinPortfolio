@@ -6,17 +6,16 @@ Follow the [root setup guide](../README.md) to preview the site. For local conte
 
 1. Apply the [Supabase migrations](../supabase/README.md) to create the tables, import the bundled projects, and configure image storage.
 2. Follow the [administrator setup](../supabase/README.md#grant-admin-access) to authorize the dashboard account to write to the database and upload images.
-3. Enable Google sign-in and check the project site URL. [useAuth](src/hooks/useAuth.ts) requests Google OAuth without a redirect override.
+3. Set the Auth site URL and allow the `/admin/reset` callback if you need browser password resets. Enable Google OAuth if you want Google sign-in.
 4. In this directory, copy [the environment template](.env.example) to `.env` if the file does not exist. Otherwise update the existing file.
 
    | Variable | Value |
    | --- | --- |
    | `VITE_SUPABASE_URL` | HTTPS project URL |
    | `VITE_SUPABASE_ANON_KEY` | Public anonymous key |
-   | `VITE_ADMIN_EMAIL` | Exact email returned by Google for the dashboard owner |
 
    Vite exposes these values to the browser. Keep privileged keys out of this file.
 
-5. Restart Vite. Open a project and confirm its details load. Sign in at `/admin` with the configured account and open `/dashboard`.
+5. Restart Vite. Open a project and confirm its details load. Sign in at `/admin` with a provisioned account and open `/dashboard`.
 
 If the list loads but a detail page fails, check the [data sources](../ARCHITECTURE.md). The list can display bundled data even when Supabase is unavailable.

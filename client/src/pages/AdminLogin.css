@@ -1,0 +1,46 @@
+.admin-access {
+    display: grid;
+    place-items: center;
+    min-height: 75vh;
+    padding: calc(64px + var(--space-8)) var(--space-4) var(--space-8);
+}
+
+.admin-access-panel {
+    display: grid;
+    gap: var(--space-4);
+    width: min(100%, 28rem);
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+}
+
+.admin-access-panel :is(h1, p) {
+    margin: 0;
+}
+
+.admin-access-panel form {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.admin-access-panel input,
+.dashboard-form :is(input:not([type="checkbox"]), textarea, select) {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.admin-access-link {
+    justify-self: center;
+    color: var(--primary-color);
+    background: none;
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}

@@ -1,23 +1,18 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../supabase';
-import type { Project } from '../types';
+import { useCallback, useEffect, useState } from 'react';
+import { isSupabaseConfigured, supabase } from '../supabase';
+import type { Project, ProjectInput } from '../types';
 import localProjectsData from '../data/projects.json';
 
-export const useProjects = () => {
+export const useProjects = (fallbackToBundled = true) => {
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
 
-    const fetchProjects = async () => {
+    const fetchProjects = useCallback(async () => {
         try {
             setLoading(true);
-            const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-            const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-            if (!supabaseUrl || !supabaseAnonKey) {
-                // Fallback to local JSON if environment variables are not configured
-                setProjects(localProjectsData.projects as unknown as Project[]);
-                return;
-            }
+            setError('');
+            if (!isSupabaseConfigured) throw new Error('Supabase is not configured.');
 
             const { data, error } = await supabase
                 .from('projects')
@@ -29,15 +24,18 @@ export const useProjects = () => {
 
             if (error) throw error;
             setProjects(data || []);
-        } catch (err) {
-            console.warn('Supabase fetch failed, falling back to local projects:', err);
-            setProjects(localProjectsData.projects as unknown as Project[]);
+        } catch {
+            if (fallbackToBundled) {
+                setProjects(localProjectsData.projects as unknown as Project[]);
+            } else {
+                setError('Could not load projects from Supabase.');
+            }
         } finally {
             setLoading(false);
         }
-    };
+    }, [fallbackToBundled]);
 
-    const addProject = async (project: Omit<Project, 'id' | 'created_at' | 'category'>) => {
+    const addProject = async (project: ProjectInput) => {
         const { data, error } = await supabase
             .from('projects')
             .insert([project])
@@ -48,11 +46,11 @@ export const useProjects = () => {
             .single();
 
         if (error) throw error;
-        setProjects([data, ...projects]);
+        setProjects(current => [data, ...current]);
         return data;
     };
 
-    const updateProject = async (id: string, updates: Partial<Project>) => {
+    const updateProject = async (id: string, updates: ProjectInput) => {
         const { data, error } = await supabase
             .from('projects')
             .update(updates)
@@ -64,7 +62,7 @@ export const useProjects = () => {
             .single();
 
         if (error) throw error;
-        setProjects(projects.map(p => p.id === id ? data : p));
+        setProjects(current => current.map(project => project.id === id ? data : project));
         return data;
     };
 
@@ -72,16 +70,16 @@ export const useProjects = () => {
         const { error } = await supabase
             .from('projects')
             .delete()
-            .eq('id', id);
+            .eq('id', id)
+            .select('id')
+            .single();
 
         if (error) throw error;
-        setProjects(projects.filter(p => p.id !== id));
+        setProjects(current => current.filter(project => project.id !== id));
     };
 
     const uploadImage = async (file: File) => {
-        const fileExt = file.name.split('.').pop();
-        const fileName = `${Math.random()}.${fileExt}`;
-        const filePath = `${fileName}`;
+        const filePath = `${crypto.randomUUID()}.${file.type.slice('image/'.length)}`;
 
         const { error: uploadError } = await supabase.storage
             .from('portfolio-images')
@@ -98,11 +96,12 @@ export const useProjects = () => {
 
     useEffect(() => {
         fetchProjects();
-    }, []);
+    }, [fetchProjects]);
 
     return {
         projects,
         loading,
+        error,
         addProject,
         updateProject,
         deleteProject,

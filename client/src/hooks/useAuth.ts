@@ -1,28 +1,19 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
 import { useError } from '../context/ErrorContext';
-import type { Session, User } from '@supabase/supabase-js';
+import type { Session } from '@supabase/supabase-js';
 
 export const useAuth = () => {
     const [session, setSession] = useState<Session | null>(null);
-    const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
     const { showError } = useError();
 
     useEffect(() => {
-        // Get initial session
-        supabase.auth.getSession().then(({ data: { session } }) => {
-            setSession(session);
-            setUser(session?.user ?? null);
-            setLoading(false);
-        });
-
-        // Listen for auth changes
         const {
             data: { subscription },
         } = supabase.auth.onAuthStateChange((_event, session) => {
             setSession(session);
-            setUser(session?.user ?? null);
+            setLoading(false);
         });
 
         return () => subscription.unsubscribe();
@@ -43,9 +34,18 @@ export const useAuth = () => {
         }
     };
 
-    const logout = async () => {
-        await supabase.auth.signOut();
+    const loginWithPassword = async (email: string, password: string) => {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
     };
 
-    return { session, user, loading, login, logout };
+    const logout = async () => {
+        const { error } = await supabase.auth.signOut({ scope: 'local' });
+        if (error) showError(error.message);
+    };
+
+    const user = session?.user ?? null;
+    const isAdmin = user?.app_metadata.portfolio_admin === true;
+
+    return { session, user, loading, isAdmin, login, loginWithPassword, logout };
 };

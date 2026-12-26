@@ -5,7 +5,7 @@ import { ThemeToggle } from '../common/ThemeToggle';
 import './Navbar.css';
 
 export const Navbar = () => {
-    const { user, logout } = useAuthContext();
+    const { user, isAdmin, logout } = useAuthContext();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const location = useLocation();
 
@@ -48,7 +48,7 @@ export const Navbar = () => {
                                     </Link>
                                 </li>
                             ))}
-                            {user && (
+                            {isAdmin && (
                                 <li>
                                     <Link
                                         to="/dashboard"
@@ -103,7 +103,7 @@ export const Navbar = () => {
                             </Link>
                         </li>
                     ))}
-                    {user && (
+                    {isAdmin && (
                         <li>
                             <Link
                                 to="/dashboard"

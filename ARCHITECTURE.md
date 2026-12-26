@@ -11,11 +11,12 @@ The React client reads portfolio content directly from Supabase. Express provide
 | `/` | The home page renders Hero, About, and Skills. |
 | `/projects` | The project list uses [useProjects](client/src/hooks/useProjects.ts). |
 | `/projects/:id` | [ProjectDetails](client/src/pages/ProjectDetails.tsx) queries one Supabase row by ID. A failed lookup redirects to `/404`. |
-| `/admin` | [AdminLogin](client/src/pages/AdminLogin.tsx) offers Google sign-in. |
-| `/dashboard` | [ProtectedAdminRoute](client/src/components/common/ProtectedAdminRoute.tsx) waits for authentication and compares the user email with `VITE_ADMIN_EMAIL`. It redirects other visitors to `/`. |
+| `/admin` | [AdminLogin](client/src/pages/AdminLogin.tsx) offers email and password sign-in, password recovery, and Google sign-in when configured. |
+| `/admin/reset` | The password recovery link opens a form to set a new password. |
+| `/dashboard` | [ProtectedAdminRoute](client/src/components/common/ProtectedAdminRoute.tsx) checks `app_metadata.portfolio_admin` and sends other visitors to `/admin`. |
 | Any other path | The router renders the missing-page view. |
 
-[AuthContext](client/src/context/AuthContext.tsx) tracks the Supabase session. The dashboard check controls what the browser renders. Database and storage permissions belong in Supabase.
+[AuthContext](client/src/context/AuthContext.tsx) tracks the Supabase session. The browser uses the same admin flag as the Supabase database and storage policies.
 
 ## Local data
 

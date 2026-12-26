@@ -96,7 +96,9 @@ export const useCategories = () => {
             const { error: deleteError } = await supabase
                 .from('categories')
                 .delete()
-                .eq('id', id);
+                .eq('id', id)
+                .select('id')
+                .single();
 
             if (deleteError) throw deleteError;
 

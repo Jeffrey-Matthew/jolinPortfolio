@@ -23,9 +23,8 @@ For automatic migrations, open **Project Settings → Integrations** in Supabase
 
 Visitors can read projects and categories. Database writes and image uploads require the `portfolio_admin` flag in the user's server-managed app metadata.
 
-1. Configure the client environment and enable Google OAuth. See the [deployment guide](../docs/DEPLOYMENT.md#enable-production-project-details-and-admin-access).
-2. Sign in once at `/admin` with the administrator's Google account.
-3. Find that account's user UUID under **Authentication → Users** in Supabase. Replace the placeholder in the following command and run it in the Supabase SQL Editor.
+1. Add the account under **Authentication → Users** in Supabase. Production disables public signup.
+2. Find the new account's UUID. Replace the placeholder in the following command and run it in the Supabase SQL Editor.
 
    ```sql
    update auth.users
@@ -34,6 +33,7 @@ Visitors can read projects and categories. Database writes and image uploads req
    where id = 'ADMIN_USER_UUID';
    ```
 
-4. Sign out and sign back in to refresh the session. Confirm that a project edit saves and that an incognito window can still read the project.
+3. Open [portfolio admin](https://jolin-portfolio-eosin.vercel.app/admin) to sign in. Use **Forgot your password?** to set a password if recovery email is configured for your address.
+4. Confirm that a project edit saves and that an incognito window can still read the project.
 
-The email in `VITE_ADMIN_EMAIL` controls access to the dashboard screen. The metadata flag controls database and storage writes.
+Supabase uses the metadata flag for dashboard access and write permissions. Its [default email service](https://supabase.com/docs/guides/auth/auth-smtp) only sends to addresses authorized on the Supabase team. Configure custom SMTP if you need to send recovery emails to other addresses.

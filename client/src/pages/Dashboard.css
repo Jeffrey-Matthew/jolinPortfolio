@@ -1,103 +1,127 @@
 .dashboard-page {
-    padding: calc(64px + var(--space-12)) var(--space-6) var(--space-12);
-    min-height: 100vh;
+    padding: calc(64px + var(--space-10)) var(--space-4) var(--space-10);
+    min-height: 80vh;
+}
+
+.dashboard-page .section-container {
+    max-width: 60rem;
+}
+
+.dashboard-header,
+.dashboard-list-header,
+.dashboard-project,
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.dashboard-header,
+.dashboard-project {
+    justify-content: space-between;
 }
 
 .dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-10);
-    padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--space-6);
 }
 
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-}
-
-.dashboard-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 3px solid var(--primary-color);
-}
-
-.user-info h1 {
-    margin: 0 0 var(--space-1);
-    font-size: var(--font-size-2xl);
+.dashboard-page :is(h1, h2, h3, .user-email) {
+    margin: 0;
 }
 
 .user-email {
-    margin: 0;
     color: var(--text-muted);
+    overflow-wrap: anywhere;
 }
 
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
+.dashboard-tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-tabs button {
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-muted);
+    font: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+.dashboard-tabs button[aria-pressed="true"] {
+    color: var(--primary-color);
+    border-bottom-color: currentColor;
 }
 
 .dashboard-card {
-    background: var(--card-bg);
+    padding: clamp(1rem, 4vw, 1.5rem);
     border: 1px solid var(--border-color);
     border-radius: 16px;
-    padding: var(--space-6);
+    background: var(--card-bg);
 }
 
-.dashboard-card.full-width {
-    grid-column: 1 / -1;
+.dashboard-list-header .btn {
+    margin-inline-start: auto;
 }
 
-.dashboard-card h3 {
-    margin: 0 0 var(--space-4);
-    font-size: var(--font-size-lg);
+.dashboard-projects,
+.dashboard-tags {
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-project {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.dashboard-project h3 {
+    font-size: var(--font-size-base);
+}
+
+.dashboard-form fieldset {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-3);
+    border: 0;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+}
+
+.dashboard-form .dashboard-actions input {
+    flex: 1;
+    min-width: min(100%, 10rem);
+}
+
+.dashboard-image-preview {
+    max-width: 8rem;
+    max-height: 5rem;
+    object-fit: contain;
+}
+
+.dashboard-checkbox,
+.dashboard-tags {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
 }
 
-.stat-row {
-    display: flex;
-    justify-content: space-between;
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--border-color);
+.dashboard-tags button {
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: .25rem .75rem;
+    cursor: pointer;
 }
 
-.stat-row:last-child {
-    border-bottom: none;
-}
-
-.stat-row .stat-label {
-    color: var(--text-muted);
-}
-
-.stat-row .stat-value {
-    font-weight: 600;
-    color: var(--primary-color);
-}
-
-.card-hint {
-    color: var(--text-muted);
-    margin: 0;
-    line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-    .dashboard-header {
-        flex-direction: column;
-        gap: var(--space-4);
-        text-align: center;
-    }
-
-    .user-info {
-        flex-direction: column;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
+.dashboard-danger,
+.dashboard-error {
+    color: var(--error-color, #dc2626);
 }
