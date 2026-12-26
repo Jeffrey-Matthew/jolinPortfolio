@@ -1,0 +1,251 @@
+/* ============================================
+   Navbar — Fixed Top Bar
+   ============================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    background: var(--navbar-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-base);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.25rem;
+    background: linear-gradient(135deg, var(--text-color) 0%, var(--primary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+/* ============================================
+   Desktop Navigation (inside navbar)
+   ============================================ */
+.navbar-menu-desktop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--space-6);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 6px;
+    transition: all var(--transition-base);
+}
+
+.nav-link:hover {
+    color: var(--text-color);
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+.auth-loading {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   Mobile Hamburger Button
+   ============================================ */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    padding: var(--space-2);
+    cursor: pointer;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-color);
+    position: relative;
+    transition: all var(--transition-base);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+.hamburger.open {
+    background: transparent;
+}
+
+.hamburger.open::before {
+    top: 0;
+    transform: rotate(45deg);
+    background: var(--primary-color);
+}
+
+.hamburger.open::after {
+    top: 0;
+    transform: rotate(-45deg);
+    background: var(--primary-color);
+}
+
+/* ============================================
+   Mobile Menu Overlay
+   Rendered OUTSIDE <nav> to avoid
+   backdrop-filter containing block bug
+   ============================================ */
+.mobile-menu-overlay {
+    display: none;
+    /* Hidden on desktop */
+}
+
+@media (max-width: 768px) {
+
+    /* Hide desktop nav, show hamburger */
+    .navbar-menu-desktop {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    /* Full-screen mobile menu overlay */
+    .mobile-menu-overlay {
+        display: flex;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--bg-color);
+        z-index: 1999;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: var(--space-16);
+        gap: var(--space-8);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .mobile-menu-overlay.open {
+        transform: translateX(0);
+    }
+
+    .mobile-nav-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-6);
+        width: 100%;
+    }
+
+    .mobile-nav-link {
+        font-size: var(--font-size-2xl);
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text-color);
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: var(--space-4);
+        border-radius: 8px;
+        transition: all var(--transition-base);
+    }
+
+    .mobile-nav-link:hover {
+        color: var(--primary-color);
+        background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+    }
+
+    .mobile-nav-link.active {
+        color: var(--primary-color);
+    }
+
+    .mobile-nav-auth {
+        margin-top: var(--space-4);
+    }
+}

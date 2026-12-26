@@ -1,0 +1,134 @@
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: var(--space-6);
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Hover Effect: "Pop" */
+.project-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+@media (hover: none) {
+    .project-card:hover {
+        border-color: var(--border-color);
+        transform: none;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+}
+
+.project-card.featured {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--card-bg), color-mix(in srgb, var(--primary-color) 8%, var(--card-bg)));
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--primary-color) 20%, transparent);
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+}
+
+.project-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--primary-color);
+    padding: 4px 10px;
+    background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+    border-radius: 100px;
+}
+
+.featured-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    padding: 4px 10px;
+    background: var(--accent-color);
+    border-radius: 100px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.project-title-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.project-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.project-description {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    /* Push to bottom */
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    background: color-mix(in srgb, var(--primary-color) 5%, transparent);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: all var(--transition-base);
+}
+
+.tag:hover {
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    color: var(--text-color);
+}
+
+.project-links {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-color);
+}
+
+.project-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-base);
+    font-weight: 500;
+}
+
+.project-link:hover {
+    color: var(--text-color);
+}

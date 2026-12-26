@@ -1,0 +1,233 @@
+{
+    "projects": [
+        {
+            "id": "incident-monitoring-suite",
+            "title": "Incident Monitoring & Threshold Alerting Engine",
+            "description": "Designed and deployed an end-to-end log parsing and threshold alerting engine that detects system bottlenecks and query blocks before impacting end-users.",
+            "longDescription": "Built a comprehensive system to monitor application logs, queue depths, and operational databases in real-time. By implementing automated alerts and threshold triggers, the system allows L2/L3 support engineers to proactively resolve critical bottlenecks, keeping downtime to an absolute minimum.",
+            "tags": [
+                "Python",
+                "Bash Shell",
+                "Linux OS",
+                "Enterprise Monitoring"
+            ],
+            "category": "hybrid",
+            "metrics": [
+                {
+                    "label": "Workflow Blocks Reduced",
+                    "value": "25%"
+                },
+                {
+                    "label": "Mean Time to Resolve (MTTR)",
+                    "value": "-20%"
+                },
+                {
+                    "label": "Monitored End-points",
+                    "value": "15+"
+                }
+            ],
+            "featured": true
+        },
+        {
+            "id": "database-query-optimizer",
+            "title": "SQL Performance Tuning & Optimization Engine",
+            "description": "Optimized 50+ complex database queries, multi-table indexing structures, and stored procedures to accelerate reporting speeds and data retrieval.",
+            "longDescription": "Conducted deep-dive query analysis on legacy Microsoft SQL Server and MySQL databases. Identified inefficient joins and missing index nodes, rewriting execution plans to solve critical transactional bottlenecks and boost data warehouse performance.",
+            "tags": [
+                "SQL Server",
+                "MySQL",
+                "Index Optimization",
+                "Query Tuning"
+            ],
+            "category": "development",
+            "metrics": [
+                {
+                    "label": "Data Extraction Speedup",
+                    "value": "+35%"
+                },
+                {
+                    "label": "Execution Latency",
+                    "value": "-40%"
+                },
+                {
+                    "label": "DB Server Overhead",
+                    "value": "-15%"
+                }
+            ],
+            "featured": true
+        },
+        {
+            "id": "backup-automation-system",
+            "title": "High-Availability Automated Deployment & Backup Engine",
+            "description": "Created secure Bash scripts for automated application builds, database backup scheduling, and daily system sanity checks.",
+            "longDescription": "Developed a complete cron-driven suite of scripts that backs up critical operational database stores and verifies archive integrity. Integrated standard error logging and instant email notification pipelines to ensure 100% compliance with business SLA recovery targets.",
+            "tags": [
+                "Bash Scripting",
+                "Automation",
+                "Backup Protocols",
+                "SMTP Alerting"
+            ],
+            "category": "development",
+            "metrics": [
+                {
+                    "label": "Weekly Hours Saved",
+                    "value": "8+"
+                },
+                {
+                    "label": "Backup SLA Adherence",
+                    "value": "100%"
+                }
+            ],
+            "featured": false
+        },
+        {
+            "id": "rca-sla-dashboard",
+            "title": "Root Cause Analysis (RCA) & Uptime Dashboard",
+            "description": "A visual reporting dashboard designed for tracking critical P1/P2 outages, documenting root cause findings, and monitoring overall service levels.",
+            "longDescription": "Designed a web interface to log enterprise service interruptions. Simplifies post-mortem tracking and generates reports that analyze downtime root causes, supporting continuous improvement and maintaining 99.9% application availability over a two-year span.",
+            "tags": [
+                "React",
+                "Python",
+                "SQLite",
+                "Incident Management"
+            ],
+            "category": "hybrid",
+            "metrics": [
+                {
+                    "label": "System Uptime Maintained",
+                    "value": "99.9%"
+                },
+                {
+                    "label": "L2 Turnaround Speed",
+                    "value": "+30%"
+                }
+            ],
+            "featured": true
+        },
+        {
+            "id": "onboarding-sop-confluence-hub",
+            "title": "Standard Operating Procedures (SOP) & Knowledge Base",
+            "description": "Authored enterprise-grade troubleshooting playbooks and Confluence SOPs to streamline L1/L2 onboarding and cross-team knowledge sharing.",
+            "longDescription": "Standardized operating procedures, incident escalation matrixes, and debugging guides in Confluence. Onboarded and mentored 10+ application support engineers, reducing average resolution time by 20% across cross-functional teams.",
+            "tags": [
+                "Confluence",
+                "JIRA",
+                "SOP Documentation",
+                "Team Onboarding"
+            ],
+            "category": "hybrid",
+            "metrics": [
+                {
+                    "label": "Resolution Time",
+                    "value": "-20%"
+                },
+                {
+                    "label": "Engineers Onboarded",
+                    "value": "10+"
+                },
+                {
+                    "label": "Playbooks Authored",
+                    "value": "15+"
+                }
+            ],
+            "featured": false
+        },
+        {
+            "id": "api-debugging-postman-suite",
+            "title": "Enterprise API Debugging & Integration Troubleshooting",
+            "description": "Utilized Postman and cURL automation to debug microservice REST APIs, isolate data payload defects, and deploy rapid technical workarounds.",
+            "longDescription": "Designed systematic API validation workflows to diagnose inter-service integration failures. Leveraged Postman collections and cURL testing scripts to inspect response headers and JSON payloads, cutting active workflow interruptions by 25%.",
+            "tags": [
+                "Postman",
+                "cURL",
+                "REST API",
+                "JSON Debugging"
+            ],
+            "category": "development",
+            "metrics": [
+                {
+                    "label": "Workflow Interruptions",
+                    "value": "-25%"
+                },
+                {
+                    "label": "API Test Collections",
+                    "value": "20+"
+                }
+            ],
+            "featured": true
+        },
+        {
+            "id": "splunk-appdynamics-observability-pipeline",
+            "title": "Enterprise Observability & Log Analytics Pipeline",
+            "description": "Configured centralized dashboards and log analytics across Splunk, AppDynamics, Grafana, Dynatrace, New Relic, and Kibana.",
+            "longDescription": "Integrated multi-platform telemetry into unified monitoring dashboards. Filtered application logs and system metrics in real time to proactively identify anomaly patterns and keep enterprise applications at 99.9% uptime over a 2-year window.",
+            "tags": [
+                "Splunk",
+                "Grafana",
+                "Dynatrace",
+                "AppDynamics",
+                "Kibana"
+            ],
+            "category": "hybrid",
+            "metrics": [
+                {
+                    "label": "Uptime Target",
+                    "value": "99.9%"
+                },
+                {
+                    "label": "Anomaly Lead Time",
+                    "value": "+40%"
+                }
+            ],
+            "featured": true
+        },
+        {
+            "id": "servicenow-p1-p2-incident-tracker",
+            "title": "ServiceNow P1/P2 Major Incident & SLA Governance",
+            "description": "Managed major incident response, SLA tracking, and cross-team escalation workflows in ServiceNow for critical business outages.",
+            "longDescription": "Led incident triage and response management for Priority 1 and Priority 2 production issues. Documented structured post-mortem RCAs, coordinated L2/L3 escalations, and consistently earned Star of the Month awards for minimizing downtime.",
+            "tags": [
+                "ServiceNow",
+                "ITIL SLA",
+                "P1/P2 Incident Management",
+                "RCA"
+            ],
+            "category": "hybrid",
+            "metrics": [
+                {
+                    "label": "SLA Compliance",
+                    "value": "98%+"
+                },
+                {
+                    "label": "Star of Months Awards",
+                    "value": "5+"
+                }
+            ],
+            "featured": false
+        },
+        {
+            "id": "ci-cd-jenkins-batch-scheduler",
+            "title": "Jenkins CI/CD & Automated Batch Job Pipeline",
+            "description": "Automated Cron-driven batch execution and routine deployments via Jenkins pipelines and Linux shell integration.",
+            "longDescription": "Built and scheduled automated deployment workflows and batch data jobs using Jenkins and Linux Cron services. Reduced manual release intervention and streamlined overnight server job processing across dev/test/staging environments.",
+            "tags": [
+                "Jenkins",
+                "Linux Cron",
+                "CI/CD Pipelines",
+                "Shell Scripting"
+            ],
+            "category": "development",
+            "metrics": [
+                {
+                    "label": "Deploy Time Saved",
+                    "value": "8+ hrs/wk"
+                },
+                {
+                    "label": "Batch Job Reliability",
+                    "value": "99.5%"
+                }
+            ],
+            "featured": false
+        }
+    ]
+}

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H-1B Cap-Exempt Profile Configurator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: rgba(22, 28, 45, 0.7);
+      --bg-input: #121b2d;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --accent-green: #10b981;
+      --border: #1e293b;
+      --border-focus: #38bdf8;
+      --font-heading: 'Outfit', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 3rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Column Styles */
+    .form-col, .preview-col {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 45px -15px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-col {
+      position: relative;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Form Fields */
+    .field-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #e5e7eb;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    /* Checklist checkboxes */
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: var(--transition);
+    }
+
+    .checkbox-item input[type="checkbox"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      background-color: var(--accent-green);
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .checkbox-item input[type="checkbox"]:checked {
+      border-color: var(--accent-green);
+      background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .checkbox-item input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+
+    /* Preview Column styling */
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .preview-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-hover);
+    }
+
+    .preview-area {
+      flex: 1;
+      background-color: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      color: #34d399;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 400px;
+    }
+
+    /* Success Pop */
+    .toast {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--accent-green);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Form/Questionnaire Column -->
+    <div class="form-col">
+      <h1>Job search tracker</h1>
+      <p class="intro">Review the preview, then copy it into a new private file. Keep existing application rows when updating your notes.</p>
+      
+      <div class="field-group">
+        <label for="role">Target Roles</label>
+        <input type="text" id="role" placeholder="e.g., Software Engineer / Data Scientist">
+      </div>
+
+      <div class="field-group">
+        <label for="visa">Current Visa Status</label>
+        <select id="visa">
+          <option value="[TBD]">Choose later</option>
+          <option value="F-1 STEM OPT">F-1 STEM OPT</option>
+          <option value="F-1 OPT (Initial)">F-1 OPT (Initial)</option>
+          <option value="Currently Outside US (Need Sponsorship)">Currently Outside US (Need Sponsorship)</option>
+          <option value="H-1B Cap-Subject (Seeking Transfer)">H-1B Cap-Subject (Seeking Transfer)</option>
+          <option value="H4 EAD / L2 EAD">H4 EAD / L2 EAD</option>
+          <option value="Other">Other (Type below)</option>
+        </select>
+      </div>
+
+      <div class="field-group" id="custom-visa-group" style="display: none;">
+        <label for="custom-visa">Specify Visa Status</label>
+        <input type="text" id="custom-visa" placeholder="Enter your visa status details">
+      </div>
+
+      <div class="field-group">
+        <label for="experience">Experience Level</label>
+        <select id="experience">
+          <option value="[TBD]">Choose later</option>
+          <option value="Entry-level / New Grad">Entry-level / New Grad</option>
+          <option value="Mid-level (2-5 years)">Mid-level (2-5 years)</option>
+          <option value="Senior (5+ years)">Senior (5+ years)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Asset Checklist</label>
+        
+        <label class="checkbox-item">
+          <input type="checkbox" id="chk-resume">
+          <span>Tailor the resume to the posting.</span>
+        </label>
+        
+        <label class="checkbox-item">
+          <input type="checkbox" id="chk-portfolio">
+          <span>Publish the portfolio and test its links.</span>
+        </label>
+        
+        <label class="checkbox-item">
+          <input type="checkbox" id="chk-github">
+          <span>Update the GitHub profile and pinned repositories.</span>
+        </label>
+        
+        <label class="checkbox-item">
+          <input type="checkbox" id="chk-linkedin">
+          <span>Match the LinkedIn headline and experience to the role.</span>
+        </label>
+      </div>
+      
+      <!-- Copy Success Notification Inside Card -->
+      <div class="toast" id="toast">✓ Copied to Clipboard! Save a private copy.</div>
+    </div>
+
+    <!-- Preview Column -->
+    <div class="preview-col">
+      <div class="preview-header">
+        <h2>Live NOTES.md Preview</h2>
+        <button class="btn-copy" onclick="copyToClipboard()">
+          <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+          Copy Markdown
+        </button>
+      </div>
+      <div class="preview-area" id="preview"></div>
+    </div>
+  </div>
+
+  <script>
+    const roleInput = document.getElementById('role');
+    const visaSelect = document.getElementById('visa');
+    const customVisaGroup = document.getElementById('custom-visa-group');
+    const customVisaInput = document.getElementById('custom-visa');
+    const experienceSelect = document.getElementById('experience');
+    const chkResume = document.getElementById('chk-resume');
+    const chkPortfolio = document.getElementById('chk-portfolio');
+    const chkGithub = document.getElementById('chk-github');
+    const chkLinkedin = document.getElementById('chk-linkedin');
+    const previewArea = document.getElementById('preview');
+
+    function updatePreview() {
+      const targetRole = roleInput.value || "[TBD]";
+      
+      let visaStatus = visaSelect.value;
+      if (visaStatus === 'Other') {
+        visaStatus = customVisaInput.value || "[TBD]";
+      }
+
+      const experience = experienceSelect.value;
+      
+      const resumeCheck = chkResume.checked ? 'x' : ' ';
+      const portfolioCheck = chkPortfolio.checked ? 'x' : ' ';
+      const githubCheck = chkGithub.checked ? 'x' : ' ';
+      const linkedinCheck = chkLinkedin.checked ? 'x' : ' ';
+
+      const markdown = `# Job search tracker
+
+Keep completed copies private.
+
+## Profile
+
+- Target roles | ${targetRole}
+- Current visa status | ${visaStatus}
+- Experience level | ${experience}
+
+## Application materials
+
+- [${resumeCheck}] Tailor the resume to the posting.
+- [${portfolioCheck}] Publish the portfolio and test its links.
+- [${githubCheck}] Update the GitHub profile and pinned repositories.
+- [${linkedinCheck}] Match the LinkedIn headline and experience to the role.
+
+## Openings
+
+| Employer and posting | Deadline | Sponsorship response | Next action |
+| --- | --- | --- | --- |
+| | | | |
+
+Confirm sponsorship for each role. Check work authorization and dates before stating availability.
+`;
+
+      previewArea.textContent = markdown;
+    }
+
+    // Toggle custom visa field visibility
+    visaSelect.addEventListener('change', () => {
+      if (visaSelect.value === 'Other') {
+        customVisaGroup.style.display = 'block';
+      } else {
+        customVisaGroup.style.display = 'none';
+      }
+      updatePreview();
+    });
+
+    // Add event listeners to all form controls to update live preview
+    [roleInput, visaSelect, customVisaInput, experienceSelect, chkResume, chkPortfolio, chkGithub, chkLinkedin].forEach(element => {
+      element.addEventListener('input', updatePreview);
+      element.addEventListener('change', updatePreview);
+    });
+
+    // Initial call
+    updatePreview();
+
+    // Copy function
+    function copyToClipboard() {
+      const text = previewArea.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>

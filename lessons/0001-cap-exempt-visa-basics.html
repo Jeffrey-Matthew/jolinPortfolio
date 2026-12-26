@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: H-1B Cap-Exempt Fundamentals</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Premium CSS Variables & Reset */
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+      --border: #334155;
+      --font-heading: 'Outfit', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    /* Glassmorphism Header */
+    header {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+      font-family: var(--font-heading);
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-info {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Card Layouts */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 165, 233, 0.4);
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    /* Comparison Tabs */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comp-box {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .comp-box.highlight {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.03) 0%, rgba(15, 23, 42, 0.4) 100%);
+    }
+
+    .comp-box h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .comp-box.highlight h3 {
+      color: var(--accent-green);
+    }
+
+    .comp-box ul {
+      list-style-type: none;
+    }
+
+    .comp-box li {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: #cbd5e1;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .comp-box li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+      font-weight: bold;
+    }
+
+    .comp-box.subject li::before {
+      content: '⚡';
+      color: var(--primary);
+    }
+
+    /* Key Categories Grid */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-card {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      background: rgba(14, 165, 233, 0.05);
+      border-color: var(--primary);
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #f1f5f9;
+    }
+
+    .pillar-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz Interactivity */
+    .quiz-container {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid var(--border);
+    }
+
+    .question-card {
+      display: none;
+    }
+
+    .question-card.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .option-btn {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: rgba(14, 165, 233, 0.05);
+    }
+
+    .option-btn.correct {
+      border-color: var(--accent-green);
+      background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .option-btn.wrong {
+      border-color: #ef4444;
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      display: none;
+      font-weight: 500;
+    }
+
+    .feedback-box.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #a7f3d0;
+      border-left: 4px solid var(--accent-green);
+      display: block;
+    }
+
+    .feedback-box.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-left: 4px solid #ef4444;
+      display: block;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-heading);
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .nav-btn:disabled {
+      background: var(--border);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .score-badge {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Next Steps Section */
+    .next-steps-list {
+      margin-left: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .next-steps-list li {
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    .next-steps-list strong {
+      color: var(--primary);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge">Session 01</div>
+      <h1>H-1B cap exemptions</h1>
+      <p class="subtitle">What to ask before you apply</p>
+    </header>
+    <div class="card">
+      <h2>1. What does the cap change?</h2>
+      <p>The cap limits the number of new H-1B cases that count toward the annual quota. An exemption applies to a qualifying petition. It does not guarantee sponsorship, approval, or a start date.</p>
+      <div class="comparison-grid">
+        <div class="comp-box subject">
+          <h3>Cap-subject petition</h3>
+          <ul><li>The annual quota applies.</li><li>Selection may be necessary if demand exceeds the quota.</li></ul>
+        </div>
+        <div class="comp-box highlight">
+          <h3>Cap-exempt petition</h3>
+          <ul><li>The employer can file outside the annual selection cycle.</li><li>Filing and processing requirements still apply.</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2. Which employers should you research?</h2>
+      <p>Start with these categories. Ask HR which legal entity would file the petition and whether this role qualifies.</p>
+      <div class="pillars">
+        <div class="pillar-card">
+          <div class="pillar-title">Higher education</div>
+          <div class="pillar-desc">Institutions that meet the federal definition of higher education.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-title">Affiliated nonprofits</div>
+          <div class="pillar-desc">Nonprofits with a qualifying relationship to an institution of higher education.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-title">Research organizations</div>
+          <div class="pillar-desc">Qualifying nonprofit or government research organizations.</div>
+        </div>
+      </div>
+      <p>For example, a hospital may mention a university in a job ad. Ask about the actual affiliation and the hospital's sponsorship policy.</p>
+      <p>If you use optional practical training (OPT) or STEM OPT, check the role, employer, and authorized dates with your designated school official before committing to a start date.</p>
+      <p>See <a href="https://www.law.cornell.edu/cfr/text/8/214.2">8 CFR § 214.2</a>, paragraphs (h)(8) for the cap and (f)(10) and (f)(11) for OPT.</p>
+    </div>
+    <div class="card quiz-container">
+      <h2>3. Check your understanding</h2>
+      <div class="question-card active" id="q1">
+        <h3>Question 1 of 3. When can an employer file a qualifying cap-exempt petition?</h3>
+        <ul class="options-list">
+          <li><button class="option-btn" onclick="checkAnswer(this, 'wrong', 'The annual selection cycle does not control cap-exempt filing.')">Only in March.</button></li>
+          <li><button class="option-btn" onclick="checkAnswer(this, 'correct', 'The annual selection cycle does not control cap-exempt filing.')">Outside the annual selection cycle, subject to filing rules.</button></li>
+          <li><button class="option-btn" onclick="checkAnswer(this, 'wrong', 'The annual selection cycle does not control cap-exempt filing.')">Only after the lottery ends.</button></li>
+        </ul>
+        <div class="feedback-box"></div>
+      </div>
+      <div class="question-card" id="q2">
+        <h3>Question 2 of 3. Which fact alone is insufficient to establish a qualifying affiliation?</h3>
+        <ul class="options-list">
+          <li><button class="option-btn" onclick="checkAnswer(this, 'wrong', 'A reference in an ad does not establish a qualifying relationship.')">The university operates the nonprofit.</button></li>
+          <li><button class="option-btn" onclick="checkAnswer(this, 'wrong', 'A reference in an ad does not establish a qualifying relationship.')">The university controls the nonprofit.</button></li>
+          <li><button class="option-btn" onclick="checkAnswer(this, 'correct', 'A reference in an ad does not establish a qualifying relationship.')">The job listing mentions a nearby university.</button></li>
+        </ul>
+        <div class="feedback-box"></div>
+      </div>
+      <div class="question-card" id="q3">
+        <h3>Question 3 of 3. What should you check before giving a STEM OPT start date?</h3>
+        <ul class="options-list">
+          <li><button class="option-btn" onclick="checkAnswer(this, 'correct', 'Confirm the job and timing with your designated school official.')">The employer, role, and authorized dates.</button></li>
+          <li><button class="option-btn" onclick="checkAnswer(this, 'wrong', 'Confirm the job and timing with your designated school official.')">Only the proposed salary.</button></li>
+          <li><button class="option-btn" onclick="checkAnswer(this, 'wrong', 'Confirm the job and timing with your designated school official.')">Only the university calendar.</button></li>
+        </ul>
+        <div class="feedback-box"></div>
+      </div>
+      <div class="quiz-nav">
+        <span class="score-badge" id="quiz-progress">Progress: 1/3</span>
+        <button class="nav-btn" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Apply the lesson</h2>
+      <p>Choose one opening. Use the <a href="../reference/cap-exempt-job-hunting-guide.html">application checklist</a> to prepare your materials and ask HR about sponsorship.</p>
+    </div>
+  </div>
+
+  <script>
+    let currentQuestion = 1;
+    const totalQuestions = 3;
+    let score = 0;
+
+    function checkAnswer(button, type, explanation) {
+      // Get the active question card container
+      const activeCard = document.getElementById(`q${currentQuestion}`);
+      const buttons = activeCard.querySelectorAll('.option-btn');
+      const feedbackBox = activeCard.querySelector('.feedback-box');
+
+      // Disable all buttons in this question card
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn === button) {
+          if (type === 'correct') {
+            btn.classList.add('correct');
+            feedbackBox.innerHTML = `Correct. ${explanation}`;
+            feedbackBox.className = 'feedback-box success';
+            score++;
+          } else {
+            btn.classList.add('wrong');
+            feedbackBox.innerHTML = `Incorrect. ${explanation}`;
+            feedbackBox.className = 'feedback-box error';
+          }
+        }
+      });
+
+      // Enable the next button
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+      // Hide current question
+      document.getElementById(`q${currentQuestion}`).classList.remove('active');
+      
+      currentQuestion++;
+      
+      const nextBtn = document.getElementById('next-btn');
+      const progressBadge = document.getElementById('quiz-progress');
+
+      if (currentQuestion <= totalQuestions) {
+        // Show next question
+        document.getElementById(`q${currentQuestion}`).classList.add('active');
+        progressBadge.innerText = `Progress: ${currentQuestion}/${totalQuestions}`;
+        nextBtn.disabled = true;
+        
+        if (currentQuestion === totalQuestions) {
+          nextBtn.innerText = "Finish Quiz";
+        }
+      } else {
+        // Quiz completed
+        progressBadge.innerText = `Completed!`;
+        nextBtn.style.display = 'none';
+        
+        // Render results in the quiz container
+        const quizContainer = document.querySelector('.quiz-container');
+        quizContainer.innerHTML = `
+          <h2><span style="color: var(--accent-green);">✓</span> Checkpoint Complete!</h2>
+          <p>You scored <strong>${score} out of ${totalQuestions}</strong>.</p>
+          <p>Review the filing rules and work authorization dates before applying.</p>
+          <button class="nav-btn" onclick="location.reload()">Retake Quiz</button>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

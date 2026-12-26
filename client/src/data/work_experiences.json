@@ -1,0 +1,57 @@
+[
+    {
+        "id": "exp-1",
+        "role": "Application Support Senior Analyst",
+        "company": "Accenture",
+        "duration": "Oct 2022 - Apr 2025",
+        "order": 1,
+        "description": [
+            "Mentored and onboarded 10+ application and monitoring team members, establishing standard operating procedures (SOPs) documented in Confluence that reduced resolution time by 20%.",
+            "Partnered directly with Application, Infrastructure, and Development teams to guide system monitoring enhancements and prioritize long-term bug remediation tracked via JIRA.",
+            "Oversaw end-to-end monitoring protocols across Splunk, AppDynamics, Dynatrace, Grafana, New Relic, and Kibana, refining threshold alerts to proactively detect application anomalies before impacting end-users.",
+            "Led major incident reviews and deep-dive RCAs for enterprise-level outages tracked in ServiceNow, contributing to an overall 99.9% application availability record over a 2-year period.",
+            "Recognized by Senior leadership with 5+ Star of Months awards for minimizing system downtime by 25% during L2 incident investigations and delivering RCA for Priority 1 and Priority 2 issues.",
+            "Built automated Bash scripts to monitor application log files on remote Linux servers via SSH, detecting errors and functionality-impacting entries in real time and triggering immediate alerts."
+        ]
+    },
+    {
+        "id": "exp-2",
+        "role": "Application Support Analyst",
+        "company": "Accenture",
+        "duration": "Jun 2021 - Sep 2022",
+        "order": 2,
+        "description": [
+            "Engineered and optimized 50+ complex SQL queries involving multi-table joins across large-scale databases, accelerating data extraction speed by 35%.",
+            "Authored end-to-end Bash scripts on Linux to automate Cron-based batch job monitoring, system backups, and routine deployments via Jenkins, saving 8+ hours of manual engineering effort weekly.",
+            "Streamlined client and internal team communications by scripting automated email delivery of critical reports and server files, reducing manual intervention.",
+            "Responded to and mitigated 30+ high-priority/critical system incidents, delivering structured Root Cause Analysis (RCA) reports to minimize outage windows.",
+            "Designed and implemented rapid technical workarounds for recurring application bottlenecks, leveraging Postman and cURL for API debugging, reducing active workflow interruptions by 25% prior to permanent fixes.",
+            "Recognized by Senior management with 5+ Star of Months awards for streamlining troubleshooting workflows, cutting complex L2 issue turnaround times by 30%."
+        ]
+    },
+    {
+        "id": "exp-3",
+        "role": "Application Support Associate",
+        "company": "Accenture",
+        "duration": "Jul 2019 - May 2021",
+        "order": 3,
+        "description": [
+            "Managed L1/L2 support queues, resolving 100+ routine Incidents monthly while maintaining a 98%+ SLA compliance rate.",
+            "Executed foundational SQL queries to fetch diagnostic data, run daily checks, and resolve data discrepancies across operational databases.",
+            "Executed detailed bug replication steps and manual testing for high-volume JIRA tickets, providing comprehensive logs to assist developers in swift patch releases.",
+            "Served as the primary go-to associate for senior team members during peak workloads and complex tasks, earning 5+ formal internal kudos and spot awards."
+        ]
+    },
+    {
+        "id": "exp-4",
+        "role": "Administrative Intern",
+        "company": "New10's Online Shopping",
+        "duration": "Apr 2018 - May 2018",
+        "order": 4,
+        "description": [
+            "Compiled and distributed weekly progress reports tracking deliverables across 4+ project teams, improving cross-departmental visibility for executive leadership.",
+            "Coordinated and scheduled 10+ weekly team meetings, managing calendar invites, reserving resources, and preparing agenda materials.",
+            "Performed routine data entry and record maintenance in core administrative databases, processing 100+ records weekly with high accuracy."
+        ]
+    }
+]
