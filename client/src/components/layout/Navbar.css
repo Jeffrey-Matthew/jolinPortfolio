@@ -177,75 +177,24 @@
     /* Hidden on desktop */
 }
 
-@media (max-width: 768px) {
-
-    /* Hide desktop nav, show hamburger */
-    .navbar-menu-desktop {
-        display: none;
-    }
-
-    .mobile-menu-btn {
-        display: block;
-    }
-
-    /* Full-screen mobile menu overlay */
-    .mobile-menu-overlay {
+@media (max-width: 980px) {
+    .navbar-menu-desktop { display: none; }
+    .mobile-menu-btn { display: block; }
+    .mobile-menu-overlay:not([hidden]) {
         display: flex;
         position: fixed;
-        top: 64px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: var(--bg-color);
+        inset: 64px 0 0;
         z-index: 1999;
         flex-direction: column;
         align-items: center;
-        justify-content: flex-start;
-        padding-top: var(--space-16);
-        gap: var(--space-8);
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        overflow-y: auto;
-    }
-
-    .mobile-menu-overlay.open {
-        transform: translateX(0);
-    }
-
-    .mobile-nav-links {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-6);
-        width: 100%;
-    }
-
-    .mobile-nav-link {
-        font-size: var(--font-size-2xl);
-        font-weight: 600;
-        text-decoration: none;
-        color: var(--text-color);
-        display: block;
-        width: 100%;
-        text-align: center;
+        gap: var(--space-4);
         padding: var(--space-4);
-        border-radius: 8px;
-        transition: all var(--transition-base);
+        overflow-y: auto;
+        background: var(--bg-color);
+        transform: none;
     }
-
-    .mobile-nav-link:hover {
-        color: var(--primary-color);
-        background: color-mix(in srgb, var(--primary-color) 8%, transparent);
-    }
-
-    .mobile-nav-link.active {
-        color: var(--primary-color);
-    }
-
-    .mobile-nav-auth {
-        margin-top: var(--space-4);
-    }
+    .mobile-menu-overlay[hidden] { display: none; }
+    .mobile-nav-links { list-style: none; padding: 0; }
+    .mobile-nav-link { display: block; padding: .5rem; color: var(--text-color); }
+    .mobile-nav-link.active { text-decoration: underline; }
 }

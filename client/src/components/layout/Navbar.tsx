@@ -9,11 +9,18 @@ export const Navbar = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const location = useLocation();
 
-    const isActive = (path: string) => location.pathname === path;
+    const isActive = (path: string) => {
+        if (path === '/projects') return location.pathname === path || location.pathname.startsWith('/projects/');
+        return location.pathname + location.hash === path;
+    };
 
     const navLinks = [
         { path: '/', label: 'Home' },
-        { path: '/projects', label: 'Work Experience' },
+        { path: '/experience', label: 'Experience' },
+        { path: '/projects', label: 'Projects' },
+        { path: '/#about', label: 'About' },
+        { path: '/#skills', label: 'Skills' },
+        { path: '/#contact', label: 'Contact' },
     ];
 
     return (
@@ -43,6 +50,7 @@ export const Navbar = () => {
                                     <Link
                                         to={path}
                                         className={`nav-link ${isActive(path) ? 'active' : ''}`}
+                                        aria-current={isActive(path) ? (path.includes('#') ? 'location' : 'page') : undefined}
                                     >
                                         {label}
                                     </Link>
@@ -83,6 +91,8 @@ export const Navbar = () => {
                         className="mobile-menu-btn"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label="Toggle menu"
+                        aria-expanded={mobileMenuOpen}
+                        aria-controls="mobile-menu"
                     >
                         <span className={`hamburger ${mobileMenuOpen ? 'open' : ''}`}></span>
                     </button>
@@ -90,13 +100,14 @@ export const Navbar = () => {
             </nav>
 
             {/* Mobile menu — rendered OUTSIDE <nav> to avoid backdrop-filter containing block */}
-            <div className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}>
+            <nav id="mobile-menu" aria-label="Mobile" className="mobile-menu-overlay" hidden={!mobileMenuOpen}>
                 <ul className="mobile-nav-links">
                     {navLinks.map(({ path, label }) => (
                         <li key={path}>
                             <Link
                                 to={path}
                                 className={`mobile-nav-link ${isActive(path) ? 'active' : ''}`}
+                                aria-current={isActive(path) ? (path.includes('#') ? 'location' : 'page') : undefined}
                                 onClick={() => setMobileMenuOpen(false)}
                             >
                                 {label}
@@ -116,6 +127,7 @@ export const Navbar = () => {
                     )}
                 </ul>
 
+                <ThemeToggle />
                 {user && (
                     <div className="mobile-nav-auth">
                         <button className="btn btn-secondary" onClick={logout}>
@@ -123,7 +135,7 @@ export const Navbar = () => {
                         </button>
                     </div>
                 )}
-            </div>
+            </nav>
         </>
     );
 };

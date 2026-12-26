@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { PageMetadata } from '../components/common/PageMetadata';
+import site from '../data/site.json';
 
 export const NotFound = () => {
     return (
@@ -11,6 +13,7 @@ export const NotFound = () => {
             textAlign: 'center',
             gap: 'var(--space-6)'
         }}>
+            <PageMetadata {...site.pages['/404']} noIndex />
             <h1 style={{
                 fontSize: 'clamp(3rem, 10vw, 6rem)',
                 color: 'var(--primary-color)',

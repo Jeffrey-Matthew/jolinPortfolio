@@ -1,5 +1,4 @@
 import type { Skill } from '../../types';
-import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './Skills.css';
 
 const observabilitySkills: Skill[] = [
@@ -48,8 +47,6 @@ const getLevelColor = (level: string) => {
 };
 
 export const Skills = () => {
-    const { ref: skillsRef, isVisible: skillsVisible } = useScrollReveal();
-
     const skillCategories = [
         {
             title: 'Monitoring & Observability',
@@ -97,18 +94,17 @@ export const Skills = () => {
     ];
 
     return (
-        <section id="skills" className={`skills scroll-reveal ${skillsVisible ? 'revealed' : ''}`} ref={skillsRef as React.RefObject<HTMLElement>}>
+        <section id="skills" className="skills">
             <div className="section-container">
                 <div className="skills-header">
-                    <span className="section-tag">Skills</span>
-                    <h2 className="section-title">Tools of the Trade</h2>
+                    <h2 className="section-title">Skills</h2>
                 </div>
 
                 <div className="skills-grid">
                     {skillCategories.map(category => (
                         <div key={category.title} className="skills-category">
                             <div className="category-header">
-                                <span className="category-icon">{category.icon}</span>
+                                <span className="category-icon" aria-hidden="true">{category.icon}</span>
                                 <h3>{category.title}</h3>
                             </div>
                             <div className="skills-list">
@@ -127,20 +123,6 @@ export const Skills = () => {
                     ))}
                 </div>
 
-                <div className="skills-legend">
-                    <div className="legend-item">
-                        <span className="legend-dot" style={{ backgroundColor: 'var(--skill-expert-color)' }}></span>
-                        <span>Expert</span>
-                    </div>
-                    <div className="legend-item">
-                        <span className="legend-dot" style={{ backgroundColor: 'var(--skill-advanced-color)' }}></span>
-                        <span>Advanced</span>
-                    </div>
-                    <div className="legend-item">
-                        <span className="legend-dot" style={{ backgroundColor: 'var(--skill-intermediate-color)' }}></span>
-                        <span>Intermediate</span>
-                    </div>
-                </div>
             </div>
         </section>
     );

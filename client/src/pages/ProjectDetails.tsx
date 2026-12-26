@@ -1,104 +1,78 @@
-import { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../supabase';
-import type { Project } from '../types';
+import { Link, useParams } from 'react-router-dom';
+import { useProjects } from '../hooks/useProjects';
+import { caseStudies } from '../data/caseStudies';
+import { NotFound } from './NotFound';
+import { PageMetadata } from '../components/common/PageMetadata';
 import './ProjectDetails.css';
 
 export const ProjectDetails = () => {
     const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
-    const [project, setProject] = useState<Project | null>(null);
-    const [loading, setLoading] = useState(true);
+    const { projects, loading } = useProjects();
 
-    useEffect(() => {
-        const fetchProject = async () => {
-            try {
-                if (!id) return;
+    if (loading) return <div className="loading-page" role="status">Loading project…</div>;
 
-                const { data, error } = await supabase
-                    .from('projects')
-                    .select('*')
-                    .eq('id', id)
-                    .single();
+    const index = projects.findIndex(item => item.id === id);
+    const project = projects[index];
+    if (!project) return <NotFound />;
 
-                if (error) throw error;
-                setProject(data);
-            } catch (error) {
-                console.error('Error fetching project:', error);
-                navigate('/404');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProject();
-    }, [id, navigate]);
-
-    if (loading) {
-        return <div className="loading-page">Loading...</div>;
-    }
-
-    if (!project) {
-        return null;
-    }
+    const study = caseStudies.get(project.id);
+    const previous = projects[index - 1];
+    const next = projects[index + 1];
 
     return (
-        <main className="project-details-page">
+        <section className="project-details-page">
+            <PageMetadata title={project.title + ' | Jolin Kennedy Nadar'} description={project.description} canonical={`/projects/${encodeURIComponent(project.id)}`} />
             <div className="section-container">
-                <Link to="/projects" className="back-link">
-                    ← Back to Projects
-                </Link>
-
+                <Link to="/projects" className="back-link">← All projects</Link>
                 <article className="project-details-content">
                     <header className="project-details-header">
-                        <div className="project-meta-top">
-                            {/* Temporarily hidden category badge
-                            <span className={`project-category-badge ${project.category?.slug || 'default'}`}>
-                                {project.category?.name || 'Uncategorized'}
-                            </span>
-                            */}
-                            {project.featured && <span className="featured-badge">Featured</span>}
-                        </div>
-
+                        {project.featured && <span className="featured-badge">Featured</span>}
                         <h1 className="project-title-large">{project.title}</h1>
-
-                        <div className="project-tags-large">
-                            {project.tags.map(tag => (
-                                <span key={tag} className="tag-large">{tag}</span>
-                            ))}
-                        </div>
+                        <p>{project.description}</p>
+                        {study?.dateRange && <p className="case-study-date">{study.dateRange}</p>}
                     </header>
-
-                    {project.image_url && (
-                        <div className="project-image-container">
-                            <img src={project.image_url} alt={project.title} className="project-hero-image" />
+                    {project.image_url && <img className="project-hero-image" src={project.image_url} alt="" />}
+                    {study && (
+                        <div className="case-study-grid">
+                            <section><h2>Problem</h2><p>{study.problem}</p></section>
+                            <section><h2>My role</h2><p>{study.role}</p></section>
+                            <section><h2>Approach</h2><p>{study.approach}</p></section>
+                            <section>
+                                <h2>Outcome</h2>
+                                <p>{study.outcome}</p>
+                                <dl className="case-study-metrics">
+                                    {study.metrics.map(metric => (
+                                        <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+                                    ))}
+                                </dl>
+                            </section>
                         </div>
                     )}
-
-                    <div className="project-body">
-                        <div className="project-description-section">
-                            <h2>About this Project</h2>
-                            <p className="project-description-text">{project.description}</p>
-                        </div>
-
-                        <div className="project-links-section">
-                            <h3>Project Links</h3>
-                            <div className="links-grid">
-                                {project.link && (
-                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                                        Visit Live Site ↗
-                                    </a>
-                                )}
-                                {project.github_url && (
-                                    <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                                        View Code ⌘
-                                    </a>
-                                )}
+                    {!!project.tags.length && (
+                        <section className="case-study-section">
+                            <h2>Technologies</h2>
+                            <ul className="project-tags">
+                                {project.tags.map(tag => <li key={tag} className="tag">{tag}</li>)}
+                            </ul>
+                        </section>
+                    )}
+                    {(project.link || project.github_url) && (
+                        <section className="case-study-section">
+                            <h2>Project links</h2>
+                            <div className="contact-actions">
+                                {project.link && <a className="btn btn-primary" href={project.link} target="_blank" rel="noopener noreferrer">Visit live site</a>}
+                                {project.github_url && <a className="btn btn-secondary" href={project.github_url} target="_blank" rel="noopener noreferrer">View code</a>}
                             </div>
-                        </div>
-                    </div>
+                        </section>
+                    )}
                 </article>
+                {(previous || next) && (
+                    <nav className="case-study-nav" aria-label="More projects">
+                        {previous && <Link to={`/projects/${encodeURIComponent(previous.id)}`}>← Previous: {previous.title}</Link>}
+                        {next && <Link to={`/projects/${encodeURIComponent(next.id)}`}>Next: {next.title} →</Link>}
+                    </nav>
+                )}
             </div>
-        </main>
+        </section>
     );
 };

@@ -1,0 +1,23 @@
+{
+  "origin": "https://jolin-portfolio-eosin.vercel.app",
+  "name": "Jolin Kennedy Nadar",
+  "image": "/share.jpg",
+  "pages": {
+    "/": {
+      "title": "Jolin Kennedy Nadar | Senior Application Analyst",
+      "description": "Jolin Kennedy Nadar is a senior application analyst focused on systems reliability, incident response, monitoring, and automation."
+    },
+    "/experience": {
+      "title": "Experience | Jolin Kennedy Nadar",
+      "description": "Application support roles at Accenture, with work in incident response, SQL tuning, automation, and team onboarding."
+    },
+    "/projects": {
+      "title": "Projects | Jolin Kennedy Nadar",
+      "description": "Case studies in incident monitoring, database performance, service reliability, and operational automation."
+    },
+    "/404": {
+      "title": "Page not found | Jolin Kennedy Nadar",
+      "description": "The requested page could not be found. Browse the portfolio, experience, and project case studies."
+    }
+  }
+}

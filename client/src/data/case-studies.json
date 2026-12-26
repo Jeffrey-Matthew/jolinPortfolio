@@ -1,0 +1,47 @@
+{
+  "incident-monitoring-suite": {
+    "problem": "Log errors, queue backlogs, and blocked database queries could build up before users reported a problem.",
+    "role": "Designed and deployed the log parsing and threshold alerting system.",
+    "outcome": "Support engineers could identify and respond to bottlenecks earlier."
+  },
+  "database-query-optimizer": {
+    "problem": "Slow joins and missing indexes delayed operational reports and data retrieval.",
+    "role": "Analyzed and tuned more than 50 SQL Server and MySQL queries, indexes, and stored procedures.",
+    "outcome": "Reports and operational checks retrieved data faster."
+  },
+  "backup-automation-system": {
+    "problem": "Routine builds, backup scheduling, and system checks required manual intervention.",
+    "role": "Wrote Bash scripts and scheduled recurring backup and application checks.",
+    "outcome": "Scheduled jobs could run and report failures without an engineer initiating each check."
+  },
+  "rca-sla-dashboard": {
+    "problem": "Support teams needed a shared view of service interruptions, root causes, and uptime.",
+    "role": "Designed a dashboard for logging outages and recording findings from incident reviews.",
+    "outcome": "Teams could review downtime patterns and monitor service levels in one place."
+  },
+  "onboarding-sop-confluence-hub": {
+    "problem": "New support engineers needed consistent troubleshooting and escalation instructions.",
+    "role": "Wrote Confluence procedures and guided onboarding for application support engineers.",
+    "outcome": "Engineers had shared playbooks for recurring issues and escalation decisions."
+  },
+  "api-debugging-postman-suite": {
+    "problem": "Payload defects and service integration failures interrupted application workflows.",
+    "role": "Built repeatable API checks and helped isolate failures before longer-term fixes.",
+    "outcome": "Support teams could reproduce failed requests and apply workarounds while fixes were underway."
+  },
+  "splunk-appdynamics-observability-pipeline": {
+    "problem": "Signals spread across monitoring tools made application anomalies harder to spot.",
+    "role": "Configured centralized dashboards and log analytics across the team's monitoring tools.",
+    "outcome": "Engineers could correlate application logs and system metrics when investigating anomalies."
+  },
+  "servicenow-p1-p2-incident-tracker": {
+    "problem": "Critical production incidents required fast triage, clear ownership, and SLA tracking.",
+    "role": "Led triage, coordinated escalations, and documented incident reviews in ServiceNow.",
+    "outcome": "Teams had a record of escalations, root causes, and service performance."
+  },
+  "ci-cd-jenkins-batch-scheduler": {
+    "problem": "Recurring batch jobs and routine deployments depended on manual release steps.",
+    "role": "Built scheduled Jenkins workflows and integrated Linux Cron jobs.",
+    "outcome": "Routine deployments and overnight batch jobs required less manual intervention."
+  }
+}

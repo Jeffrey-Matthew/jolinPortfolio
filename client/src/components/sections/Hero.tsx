@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ResumeLink } from './Contact';
 import './Hero.css';
 
 export const Hero = () => {
@@ -25,9 +26,10 @@ export const Hero = () => {
                         View My Work
                         <span className="btn-arrow">→</span>
                     </Link>
-                    <a href="mailto:jolinkennedy@gmail.com" className="btn btn-secondary btn-lg">
+                    <ResumeLink />
+                    <Link to="/#contact" className="btn btn-secondary btn-lg">
                         Contact Me
-                    </a>
+                    </Link>
                 </div>
 
                 <div className="hero-stats">

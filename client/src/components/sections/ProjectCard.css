@@ -1,134 +1,70 @@
 .project-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: var(--space-6);
-    transition: all var(--transition-base);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    position: relative;
-    overflow: hidden;
-    height: 100%;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-}
-
-/* Hover Effect: "Pop" */
-.project-card:hover {
-    border-color: var(--primary-color);
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-}
-
-@media (hover: none) {
-    .project-card:hover {
-        border-color: var(--border-color);
-        transform: none;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-}
-
-.project-card.featured {
-    border-color: var(--primary-color);
-    background: linear-gradient(135deg, var(--card-bg), color-mix(in srgb, var(--primary-color) 8%, var(--card-bg)));
-    box-shadow: 0 4px 20px color-mix(in srgb, var(--primary-color) 20%, transparent);
-}
-
-.project-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space-1);
-}
-
-.project-category {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--primary-color);
-    padding: 4px 10px;
-    background: color-mix(in srgb, var(--primary-color) 8%, transparent);
-    border-radius: 100px;
-}
-
-.featured-badge {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #fff;
-    padding: 4px 10px;
-    background: var(--accent-color);
-    border-radius: 100px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-width: 0;
 }
 
 .project-title-link {
+    height: 100%;
+    color: var(--text-color);
     text-decoration: none;
-    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.project-title-link:hover,
+.project-title-link:focus-visible {
+    border-color: var(--primary-color);
 }
 
 .project-title {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-color);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: var(--font-size-lg);
+    line-height: 1.35;
+}
+
+.project-title-link:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
 }
 
 .project-description {
-    margin: 0;
     color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    flex-grow: 1;
+    margin: 0;
+}
+
+.featured-badge,
+.project-tags .tag {
+    display: inline-block;
+    padding: .25rem .6rem;
+    font-size: .85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-color);
+    background: var(--bg-color);
+}
+
+.featured-badge {
+    font-weight: 700;
+    border-color: var(--primary-color);
 }
 
 .project-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: .4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.project-affordance {
     margin-top: auto;
-    /* Push to bottom */
-}
-
-.tag {
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    background: color-mix(in srgb, var(--primary-color) 5%, transparent);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: var(--text-muted);
-    transition: all var(--transition-base);
-}
-
-.tag:hover {
-    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
-    color: var(--text-color);
-}
-
-.project-links {
-    display: flex;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--border-color);
-}
-
-.project-link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--font-size-sm);
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color var(--transition-base);
-    font-weight: 500;
-}
-
-.project-link:hover {
-    color: var(--text-color);
+    color: var(--primary-color);
+    font-weight: 700;
 }

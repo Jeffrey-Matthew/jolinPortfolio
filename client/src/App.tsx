@@ -11,6 +11,10 @@ import { AdminLogin, AdminPasswordReset } from './pages/AdminLogin';
 import { ProjectDetails } from './pages/ProjectDetails';
 import { NotFound } from './pages/NotFound';
 import { ProtectedAdminRoute } from './components/common/ProtectedAdminRoute';
+import { Experience } from './pages/Experience';
+import { RouteScroll } from './components/common/RouteScroll';
+import { PageMetadata } from './components/common/PageMetadata';
+import site from './data/site.json';
 import './index.css';
 
 // Main app layout
@@ -21,17 +25,20 @@ const AppLayout = () => {
         Skip to content
       </a>
       <Navbar />
+      <RouteScroll />
       <main id="main-content">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/admin" element={<AdminLogin />} />
-          <Route path="/admin/reset" element={<AdminPasswordReset />} />
+          <Route path="/" element={<><PageMetadata {...site.pages['/']} canonical="/" /><Home /></>} />
+          <Route path="/experience" element={<><PageMetadata {...site.pages['/experience']} canonical="/experience" /><Experience /></>} />
+          <Route path="/projects" element={<><PageMetadata {...site.pages['/projects']} canonical="/projects" /><Projects /></>} />
+          <Route path="/admin" element={<><PageMetadata title="Portfolio admin" description="Sign in to manage the portfolio." noIndex /><AdminLogin /></>} />
+          <Route path="/admin/reset" element={<><PageMetadata title="Reset admin password" description="Reset a portfolio admin password." noIndex /><AdminPasswordReset /></>} />
           <Route path="/projects/:id" element={<ProjectDetails />} />
           <Route
             path="/dashboard"
             element={
               <ProtectedAdminRoute>
+                <PageMetadata title="Portfolio dashboard" description="Manage the portfolio." noIndex />
                 <Dashboard />
               </ProtectedAdminRoute>
             }

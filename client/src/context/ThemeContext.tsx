@@ -12,36 +12,42 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const THEME_KEY = 'jm-studio-theme';
 
+const preference = (): Theme | null => {
+    try {
+        const value = localStorage.getItem(THEME_KEY);
+        return value === 'dark' || value === 'light' ? value : null;
+    } catch {
+        return null;
+    }
+};
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-    const [theme, setThemeState] = useState<Theme>('light');
+    const [choice, setChoice] = useState(preference);
+    const [system, setSystem] = useState<Theme>(() => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const theme = choice ?? system;
 
     useEffect(() => {
-        // Apply theme to document
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem(THEME_KEY, theme);
+        document.documentElement.dataset.theme = theme;
     }, [theme]);
 
-    // Listen for system preference changes
     useEffect(() => {
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
-        const handleChange = (e: MediaQueryListEvent) => {
-            // Only auto-switch if user hasn't manually set a preference
-            if (!localStorage.getItem(THEME_KEY)) {
-                setThemeState(e.matches ? 'light' : 'dark');
-            }
-        };
-
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = (event: MediaQueryListEvent) => setSystem(event.matches ? 'dark' : 'light');
+        media.addEventListener('change', onChange);
+        return () => media.removeEventListener('change', onChange);
     }, []);
 
-    const toggleTheme = () => {
-        setThemeState(prev => prev === 'dark' ? 'light' : 'dark');
+    const setTheme = (newTheme: Theme) => {
+        document.documentElement.dataset.theme = newTheme;
+        setChoice(newTheme);
+        try {
+            localStorage.setItem(THEME_KEY, newTheme);
+        } catch {
+            // The current tab can keep the preference when storage is unavailable.
+        }
     };
 
-    const setTheme = (newTheme: Theme) => {
-        setThemeState(newTheme);
-    };
+    const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>

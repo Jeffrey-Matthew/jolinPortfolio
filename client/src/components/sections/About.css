@@ -81,7 +81,7 @@
     flex-shrink: 0;
 }
 
-.highlight-card h4 {
+.highlight-card h3 {
     margin: 0 0 var(--space-1);
     font-size: var(--font-size-base);
     font-weight: 600;
@@ -280,4 +280,8 @@
     .about-visual {
         order: -1;
     }
+}
+.about-content {
+    max-width: 58rem;
+    margin-inline: auto;
 }

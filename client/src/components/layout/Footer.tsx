@@ -1,48 +1,26 @@
-import './Footer.css';
+import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import profile, { contactEmail } from '../../data/profile';
+import './Footer.css';
 
-export const Footer = () => {
-    const currentYear = new Date().getFullYear();
-
-    const socialLinks = [
-        { name: 'GitHub', url: 'https://github.com', icon: <FaGithub /> },
-        { name: 'LinkedIn', url: 'https://www.linkedin.com', icon: <FaLinkedin /> },
-        { name: 'Email', url: 'mailto:jolinkennedy@gmail.com', icon: <FaEnvelope /> },
-    ];
-
-    return (
-        <footer className="footer">
-            <div className="footer-container">
-                <div className="footer-content">
-                    <div className="footer-brand">
-                        <span>Jolin Kennedy</span>
-                    </div>
-
-                    <div className="footer-links">
-                        <a href="/projects" className="footer-link">Projects</a>
-                        <div className="footer-socials">
-                            {socialLinks.map(({ name, url, icon }) => (
-                                <a
-                                    key={name}
-                                    href={url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="social-link"
-                                    aria-label={name}
-                                >
-                                    <span className="social-icon">{icon}</span>
-                                </a>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                <div className="footer-bottom">
-                    <p className="copyright">
-                        © {currentYear} Jolin Kennedy. Built with React & TypeScript.
-                    </p>
+export const Footer = () => (
+    <footer className="footer">
+        <div className="footer-container">
+            <div className="footer-content">
+                <div className="footer-brand"><span>Jolin Kennedy</span></div>
+                <nav aria-label="Footer" className="footer-links">
+                    <Link className="footer-link" to="/">Home</Link>
+                    <Link className="footer-link" to="/experience">Experience</Link>
+                    <Link className="footer-link" to="/projects">Projects</Link>
+                    <Link className="footer-link" to="/#contact">Contact</Link>
+                </nav>
+                <div className="footer-socials">
+                    {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub"><FaGithub aria-hidden="true" /></a>}
+                    {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn"><FaLinkedin aria-hidden="true" /></a>}
+                    <a href={contactEmail} className="social-link" aria-label="Email"><FaEnvelope aria-hidden="true" /></a>
                 </div>
             </div>
-        </footer>
-    );
-};
+            <div className="footer-bottom"><p className="copyright">© {new Date().getFullYear()} Jolin Kennedy</p></div>
+        </div>
+    </footer>
+);

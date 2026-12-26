@@ -1,0 +1,57 @@
+.portfolio-page {
+    padding: calc(64px + var(--space-10)) 0 var(--space-12);
+}
+
+.portfolio-heading {
+    margin-bottom: var(--space-8);
+    text-align: center;
+}
+
+.experience-timeline,
+.experience-education {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+.experience-timeline {
+    list-style: none;
+    padding-inline-start: var(--space-6);
+    border-inline-start: 2px solid var(--border-color);
+}
+
+.experience-timeline > li {
+    position: relative;
+    margin-bottom: var(--space-8);
+}
+
+.experience-timeline > li::before {
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--space-6) - 7px);
+    top: .45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    content: "";
+}
+
+.experience-timeline article,
+.experience-education {
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+}
+
+.experience-meta {
+    color: var(--text-muted);
+}
+
+.experience-timeline article ul,
+.experience-education ul {
+    padding-inline-start: 1.25rem;
+}
+
+.experience-timeline article li + li {
+    margin-top: var(--space-2);
+}

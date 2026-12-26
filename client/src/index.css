@@ -120,7 +120,7 @@ body {
 
 /* Page Transition Animation */
 main {
-  animation: fadeIn 0.5s ease-out;
+
 }
 
 @keyframes fadeIn {
@@ -326,4 +326,54 @@ main {
   height: 24px;
   width: 120px;
   border-radius: 100px;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+#about, #skills, #contact { scroll-margin-top: 5rem; }
+
+.contact-section {
+  padding: var(--space-12) 0;
+  text-align: center;
+  background: var(--card-bg);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.contact-section .contact-actions {
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.about-headshot {
+  display: block;
+  width: min(100%, 12rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.projects-grid .skeleton-card { background: color-mix(in srgb, var(--border-color) 25%, var(--card-bg)); }
+.projects-grid .skeleton { background: var(--border-color); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
