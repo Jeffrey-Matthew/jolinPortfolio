@@ -4,8 +4,8 @@ Follow the [root setup guide](../README.md) to preview the site. For local conte
 
 ## Enable Supabase
 
-1. Use a Supabase project with the `projects` and `categories` tables. Compare their fields with the [client types](src/types/index.ts) and [queries](src/hooks/). This workspace has no database migrations.
-2. Configure the `portfolio-images` storage bucket for project uploads and public image URLs. Restrict writes to the intended administrator in the database and storage policies.
+1. Apply the [Supabase migrations](../supabase/README.md) to create the tables, import the bundled projects, and configure image storage.
+2. Follow the [administrator setup](../supabase/README.md#grant-admin-access) to authorize the dashboard account to write to the database and upload images.
 3. Enable Google sign-in and check the project site URL. [useAuth](src/hooks/useAuth.ts) requests Google OAuth without a redirect override.
 4. In this directory, copy [the environment template](.env.example) to `.env` if the file does not exist. Otherwise update the existing file.
 
