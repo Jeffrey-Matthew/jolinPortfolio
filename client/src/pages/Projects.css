@@ -1,6 +1,5 @@
 .projects-page {
-    padding: calc(64px + var(--space-12)) var(--space-4) var(--space-12);
-    min-height: 100vh;
+    padding: var(--space-12) var(--space-4) var(--space-12);
 }
 
 .projects-header {

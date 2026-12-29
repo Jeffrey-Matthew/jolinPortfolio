@@ -34,21 +34,20 @@ async function publishedProjects() {
 }
 
 const projects = (await publishedProjects()).filter(project => /^[A-Za-z0-9_-]+$/.test(project.id));
-const projectList = projects.map(p => `<li><a href="${href(p.id)}">${text(p.title)}</a><p>${text(p.description)}</p></li>`).join('');
-const navigation = '<nav aria-label="Main"><a href="/">Home</a> · <a href="/experience">Experience</a> · <a href="/projects">Projects</a> · <a href="/#contact">Contact</a></nav>';
+const projectList = projects.map(p => `<li><a href="${href(p.id)}">${text(p.title)}</a><p>${text(drafts[p.id]?.outcome ?? p.description)}</p><p>${text(p.tags.join(', '))}</p></li>`).join('');
+const navigation = '<nav aria-label="Main">' + ['Home', 'About', 'Experience', 'Projects', 'Skills', 'Contact']
+    .map(label => `<a href="/#${label.toLowerCase()}">${label}</a>`).join(' · ') + '</nav>';
+const timeline = experience.map(role => `<section><h3>${text(role.role)}</h3><p>${text([role.company, role.duration, role.location].filter(Boolean).join(' · '))}</p><ul>${role.description.map(bullet => `<li>${text(bullet)}</li>`).join('')}</ul></section>`).join('')
+            + '<h3>Education</h3><p>Executive MBA, NMIMS, Mumbai</p><p>B.Tech, Karunya Institute, Coimbatore</p>';
 const sections = [
     {
         path: '/', ...site.pages['/'],
-        body: `<h1>${text(site.name)}</h1><p>Senior Application Analyst</p><p>${text(site.pages['/'].description)}</p><p><a href="/projects">View projects</a></p><h2 id="contact">Contact</h2><p><a href="mailto:${text(profile.email)}?subject=Opportunity%20for%20Jolin">Email Jolin</a></p>`,
-    },
-    {
-        path: '/experience', ...site.pages['/experience'],
-        body: '<h1>Experience</h1>' + experience.map(role => `<section><h2>${text(role.role)}</h2><p>${text([role.company, role.duration, role.location].filter(Boolean).join(' · '))}</p><ul>${role.description.slice(0, 5).map(bullet => `<li>${text(bullet)}</li>`).join('')}</ul></section>`).join('')
-            + '<h2>Education</h2><p>Executive MBA, NMIMS, Mumbai</p><p>B.Tech, Karunya Institute, Coimbatore</p>',
-    },
-    {
-        path: '/projects', ...site.pages['/projects'],
-        body: '<h1>Projects</h1><ul>' + projectList + '</ul>',
+        body: `<h1 id="home">${text(site.name)}</h1><p>Senior Application Analyst</p><p><a href="/#projects">View projects</a></p>
+            <h2 id="about">About</h2><p>${text(site.pages['/'].description)}</p>
+            <h2 id="experience">Experience</h2>${timeline}
+            <h2 id="projects">Projects</h2><ul>${projectList}</ul>
+            <h2 id="skills">Skills</h2><p>SQL Server, MySQL, Python, Bash / Shell, Linux / Unix, Splunk, AppDynamics</p>
+            <h2 id="contact">Contact</h2><p><a href="mailto:${text(profile.email)}?subject=Opportunity%20for%20Jolin">Email Jolin</a></p>`,
     },
     ...projects.map(project => {
         const draft = Object.hasOwn(drafts, project.id) ? drafts[project.id] : null;
@@ -96,6 +95,10 @@ for (const page of sections) {
     await writeFile(output, template
         .replace('<!-- portfolio-metadata -->', () => metadata)
         .replace('<div id="root"></div>', () => `<div id="root">${content}</div>`));
+}
+
+for (const id of ['experience', 'projects']) {
+    await writeFile(`dist/${id}.html`, `<!doctype html><meta http-equiv="refresh" content="0;url=/#${id}"><a href="/#${id}">Return to ${id}</a>`);
 }
 
 const urls = sections.filter(page => !page.private).map(page => `  <url><loc>${text(site.origin + page.path)}</loc></url>`).join('\n');

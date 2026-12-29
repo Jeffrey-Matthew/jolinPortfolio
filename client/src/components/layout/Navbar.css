@@ -85,18 +85,6 @@
     color: var(--primary-color);
 }
 
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-}
-
-.nav-auth {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-}
-
 .user-menu {
     display: flex;
     align-items: center;

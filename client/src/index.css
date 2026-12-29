@@ -22,15 +22,9 @@
 }
 
 :root {
-  /* ==========================================================================
-     CUSTOMIZE THEME HERE:
-     Edit the variables below to change colors, fonts, and styles.
-     - To change the font, update --font-family (e.g., 'Outfit', sans-serif).
-     - To change colors for light theme, edit the values below.
-     - Scroll down to [data-theme="dark"] to change colors for dark theme.
-     ========================================================================== */
-  
-  /* Colors - Light Theme (Default Deep Red Family) */
+  color-scheme: only light;
+
+  /* Blush and burgundy */
   --bg-color: #fff5f5;
   --text-color: #2c050a;
   --text-muted: #7c4850;
@@ -76,23 +70,6 @@
   --transition-slow: 300ms ease;
 }
 
-/* Dark Theme Override (Soft Burgundy/Crimson Red Family) */
-[data-theme="dark"] {
-  --bg-color: #1a0a0d;
-  --text-color: #fcecee;
-  --text-muted: #b89297;
-  --primary-color: #ff7e93;
-  --secondary-color: #e04f69;
-  --accent-color: #ff4d6d;
-  --error-color: #ef4444;
-  --card-bg: #261114;
-  --border-color: #3b1c21;
-  --navbar-bg: rgba(26, 10, 13, 0.85);
-  --hero-gradient-start: #ffffff;
-  --skill-expert-color: #ffffff;
-  --skill-advanced-color: #ff7e93;
-  --skill-intermediate-color: #ffd6db;
-}
 
 /* ============================================
    Reset & Base Styles
@@ -327,9 +304,7 @@ main {
   width: 120px;
   border-radius: 100px;
 }
-html[data-theme="dark"] { color-scheme: dark; }
-html[data-theme="light"] { color-scheme: light; }
-#about, #skills, #contact { scroll-margin-top: 5rem; }
+#main-content > section[id] { scroll-margin-top: 5rem; }
 
 .contact-section {
   padding: var(--space-12) 0;

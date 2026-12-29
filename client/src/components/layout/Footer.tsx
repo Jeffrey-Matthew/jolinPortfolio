@@ -9,9 +9,9 @@ export const Footer = () => (
             <div className="footer-content">
                 <div className="footer-brand"><span>Jolin Kennedy</span></div>
                 <nav aria-label="Footer" className="footer-links">
-                    <Link className="footer-link" to="/">Home</Link>
-                    <Link className="footer-link" to="/experience">Experience</Link>
-                    <Link className="footer-link" to="/projects">Projects</Link>
+                    <Link className="footer-link" to="/#home">Home</Link>
+                    <Link className="footer-link" to="/#experience">Experience</Link>
+                    <Link className="footer-link" to="/#projects">Projects</Link>
                     <Link className="footer-link" to="/#contact">Contact</Link>
                 </nav>
                 <div className="footer-socials">

@@ -1,5 +1,5 @@
 .portfolio-page {
-    padding: calc(64px + var(--space-10)) 0 var(--space-12);
+    padding: var(--space-12) 0 var(--space-12);
 }
 
 .portfolio-heading {

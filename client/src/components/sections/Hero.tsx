@@ -4,7 +4,7 @@ import './Hero.css';
 
 export const Hero = () => {
     return (
-        <section className="hero">
+        <section id="home" className="hero">
             <div className="hero-background">
                 <div className="gradient-orb orb-1"></div>
                 <div className="gradient-orb orb-2"></div>
@@ -22,7 +22,7 @@ export const Hero = () => {
                 </p>
 
                 <div className="hero-cta">
-                    <Link to="/projects" className="btn btn-primary btn-lg">
+                    <Link to="/#projects" className="btn btn-primary btn-lg">
                         View My Work
                         <span className="btn-arrow">→</span>
                     </Link>

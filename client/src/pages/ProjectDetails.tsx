@@ -23,7 +23,7 @@ export const ProjectDetails = () => {
         <section className="project-details-page">
             <PageMetadata title={project.title + ' | Jolin Kennedy Nadar'} description={project.description} canonical={`/projects/${encodeURIComponent(project.id)}`} />
             <div className="section-container">
-                <Link to="/projects" className="back-link">← All projects</Link>
+                <Link to="/#projects" className="back-link">← All projects</Link>
                 <article className="project-details-content">
                     <header className="project-details-header">
                         {project.featured && <span className="featured-badge">Featured</span>}

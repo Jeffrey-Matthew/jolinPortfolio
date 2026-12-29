@@ -3,15 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <script>
-    (() => {
-      let choice;
-      try { choice = localStorage.getItem('jm-studio-theme'); } catch {}
-      document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
-        ? choice
-        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    })();
-  </script>
+  <meta name="color-scheme" content="only light" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- portfolio-metadata -->

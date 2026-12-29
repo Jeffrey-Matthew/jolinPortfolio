@@ -1,3 +1,5 @@
+import { Experience } from './Experience';
+import { Projects } from './Projects';
 import { Hero } from '../components/sections/Hero';
 import { About } from '../components/sections/About';
 import { Skills } from '../components/sections/Skills';
@@ -8,6 +10,8 @@ export const Home = () => {
         <>
             <Hero />
             <About />
+            <Experience />
+            <Projects />
             <Skills />
             <Contact />
         </>

@@ -4,10 +4,10 @@ import './Experience.css';
 const roles: (typeof work[number] & { location?: string })[] = work;
 
 export const Experience = () => (
-    <section className="portfolio-page">
+    <section id="experience" className="portfolio-page">
         <div className="section-container">
             <header className="portfolio-heading">
-                <h1 className="section-title">Experience</h1>
+                <h2 className="section-title">Experience</h2>
                 <p className="section-subtitle">Application support, incident response, and automation</p>
             </header>
             <ol className="experience-timeline">
@@ -15,14 +15,14 @@ export const Experience = () => (
                     <li key={role.id}>
                         <article>
                             <p className="experience-meta">{[role.company, role.duration, role.location].filter(Boolean).join(' · ')}</p>
-                            <h2>{role.role}</h2>
-                            <ul>{role.description.slice(0, 5).map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+                            <h3>{role.role}</h3>
+                            <ul>{role.description.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
                         </article>
                     </li>
                 ))}
             </ol>
             <section className="experience-education">
-                <h2>Education</h2>
+                <h3>Education</h3>
                 <ul>
                     <li>Executive MBA, NMIMS, Mumbai</li>
                     <li>B.Tech, Karunya Institute, Coimbatore</li>

@@ -106,18 +106,8 @@
     font-weight: 600;
 }
 
-[data-theme="dark"] .skill-tag.level-expert {
-    background: rgba(255, 255, 255, 0.7);
-    border-color: rgba(255, 255, 255, 0.7);
-    color: #1a0a0d;
-}
-
 .skill-tag.level-intermediate {
     color: #940012;
-}
-
-[data-theme="dark"] .skill-tag.level-intermediate {
-    color: var(--skill-intermediate-color);
 }
 
 @media (max-width: 768px) {

@@ -6,10 +6,10 @@ export const Projects = () => {
     const { projects, loading } = useProjects();
 
     return (
-        <section className="projects-page">
+        <section id="projects" aria-busy={loading} className="projects-page">
             <div className="section-container">
                 <header className="projects-header">
-                    <h1 className="section-title">Projects</h1>
+                    <h2 className="section-title">Projects</h2>
                     <p className="section-subtitle">Case studies in application reliability, observability, and automation</p>
                 </header>
                 {loading ? (
