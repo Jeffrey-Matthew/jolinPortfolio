@@ -107,7 +107,7 @@
 }
 
 .skill-tag.level-intermediate {
-    color: #940012;
+    color: var(--skill-intermediate-text);
 }
 
 @media (max-width: 768px) {

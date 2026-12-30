@@ -5,7 +5,7 @@ import './ProjectCard.css';
 
 export const ProjectCard = ({ project }: { project: Project }) => (
     <article className="project-card">
-        <Link className="project-title-link" aria-label={project.title} to={`/projects/${encodeURIComponent(project.id)}`}>
+        <Link className="project-title-link" to={`/projects/${encodeURIComponent(project.id)}`}>
             {project.featured && <span className="featured-badge">Featured</span>}
             <h3 className="project-title">{project.title}</h3>
             <p className="project-description">{caseStudies.get(project.id)?.outcome ?? project.description}</p>

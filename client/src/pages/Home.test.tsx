@@ -19,7 +19,7 @@ test('home includes the full timeline and self-contained project cards in readin
         for (const bullet of role.description) expect(screen.getByText(bullet)).toBeInTheDocument();
     }
     for (const project of projects) {
-        const card = await screen.findByRole('link', { name: project.title });
+        const card = await screen.findByRole('link', { name: name => name.includes(project.title) });
         expect(card).toHaveAttribute('href', '/projects/' + project.id);
         expect(card).toHaveTextContent(caseStudies.get(project.id)!.outcome);
         for (const tag of project.tags) expect(within(card).getByText(tag)).toBeInTheDocument();

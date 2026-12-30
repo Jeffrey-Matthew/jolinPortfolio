@@ -37,8 +37,10 @@
   --navbar-bg: rgba(255, 245, 245, 0.85);
   --hero-gradient-start: #000000;
   --skill-expert-color: #240003;
-  --skill-advanced-color: #c90018;
+  --skill-advanced-color: #ac0015;
   --skill-intermediate-color: #ffb3c1;
+  --skill-intermediate-text: #940012;
+  --hero-decoration-opacity: 0.15;
 
   /* Typography */
   --font-family: 'Outfit', 'Inter', sans-serif;
@@ -82,6 +84,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -304,7 +307,10 @@ main {
   width: 120px;
   border-radius: 100px;
 }
-#main-content > section[id] { scroll-margin-top: 5rem; }
+:where(a, button):focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
+}
 
 .contact-section {
   padding: var(--space-12) 0;

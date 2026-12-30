@@ -21,6 +21,10 @@ export const RouteScroll = () => {
                 window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
             } else {
                 // CSS handles the motion preference for in-page navigation.
+                if (navigation !== 'POP') {
+                    target.tabIndex = -1;
+                    target.focus({ preventScroll: true });
+                }
                 target.scrollIntoView({ behavior: navigation === 'POP' ? 'instant' : 'auto' });
             }
             window.addEventListener('scroll', remember, { passive: true });

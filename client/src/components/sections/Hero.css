@@ -9,6 +9,7 @@
 }
 
 .hero-background {
+    opacity: var(--hero-decoration-opacity);
     position: absolute;
     inset: 0;
     z-index: 0;

@@ -23,7 +23,7 @@ const AppLayout = () => {
       </a>
       <Navbar />
       <RouteScroll />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<><PageMetadata {...site.pages['/']} canonical="/" /><Home /></>} />
           <Route path="/experience" element={<Navigate replace to="/#experience" />} />
